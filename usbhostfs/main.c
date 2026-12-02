@@ -390,6 +390,16 @@ int read_data(void *data, int size)
 	return readlen;
 }
 
+/* USB DMA reads main RAM, not EDRAM. An aligned framebuffer still needs
+ * the RAM staging buffer used for unaligned writes. Include the whole range
+ * so a transfer cannot start in RAM and cross its physical boundary. */
+static int usb_dma_source(const void *data, unsigned int size)
+{
+	u32 physical = (u32)data & 0x1fffffffu;
+	return !((u32)data & 63) && physical >= 0x08000000u &&
+		physical < 0x0c000000u && size <= 0x0c000000u - physical;
+}
+
 int write_data(const void *data, int size)
 {
 	int nextsize = 0;
@@ -397,7 +407,7 @@ int write_data(const void *data, int size)
 	int ret;
 	u32 result;
 
-	if((u32) data & 63)
+	if(!usb_dma_source(data, (unsigned int)size))
 	{
 		while(writelen < size)
 		{
@@ -477,6 +487,8 @@ int write_data_large(const void *data, int size)
 	{
 		return -1;
 	}
+	if(!usb_dma_source(data, (unsigned int)size))
+		return write_data(data, size);
 
 	if(set_bulkin_req((char *) data, size) < 0)
 	{
