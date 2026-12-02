@@ -24,6 +24,7 @@
 #include <usbhostfs.h>
 #include <usbasync.h>
 #include "common.h"
+#include "PspCrashReport.h"
 
 PSP_MODULE_INFO("PspSdkGdb", PSP_MODULE_KERNEL, 1, 1);
 
@@ -43,6 +44,7 @@ int initialise(SceSize args, void *argp)
 	Elf32_Ehdr hdr;
 
 	memset(&g_context, 0, sizeof(g_context));
+	g_context.uid = -1;
 	if(argp == NULL)
 	{
 		return 0;
@@ -54,6 +56,16 @@ int initialise(SceSize args, void *argp)
 	if(args <= 0)
 	{
 		return 0;
+	}
+	if(!strcmp(argp, "--crash-report") || !strcmp(argp, "--crash-monitor"))
+	{
+		g_context.crash_report = 1;
+		g_context.crash_monitor = !strcmp(argp, "--crash-monitor");
+		len = strlen(argp) + 1;
+		argp += len;
+		args -= len;
+		if(args <= 0)
+			return 0;
 	}
 
 	g_context.argp = argp;
@@ -255,7 +267,7 @@ int main_thread(SceSize args, void *argp)
 		sceKernelExitDeleteThread(0);
 	}
 
-	if(usbAsyncRegister(ASYNC_GDB, &g_endp) < 0)
+	if(!g_context.crash_monitor && usbAsyncRegister(ASYNC_GDB, &g_endp) < 0)
 	{
 		printf("Could not register GDB provider\n");
 		goto unload;
@@ -279,7 +291,18 @@ int main_thread(SceSize args, void *argp)
 		goto delete_mbox;
 	}
 
-	if(GdbHandleException(&g_context.ctx))
+	if(g_context.crash_monitor)
+	{
+		int status;
+		g_context.start_status = sceKernelStartModule(g_context.uid,
+			g_context.args, g_context.argp, &status, NULL);
+		g_context.started = g_context.start_status >= 0;
+		if(!g_context.started)
+			printf("PSP crash monitor could not start the module (0x%08X)\n",
+				g_context.start_status);
+	}
+
+	if(g_context.crash_monitor ? g_context.started : GdbHandleException(&g_context.ctx))
 	{
 		while(1)
 		{
@@ -289,7 +312,16 @@ int main_thread(SceSize args, void *argp)
 			if(ret == 0)
 			{
 				DEBUG_PRINTF("ctx %p, epc 0x%08X\n", ctx, ctx->regs.epc);
-				ret = GdbHandleException(ctx);
+				if(g_context.crash_report)
+					saveCpuCrash(ctx);
+				if(g_context.crash_monitor)
+				{
+					ctx->cont = PSP_EXCEPTION_EXIT;
+					g_context.terminate = 1;
+					ret = 0;
+				}
+				else
+					ret = GdbHandleException(ctx);
 				sceKernelWakeupThread(ctx->thid);
 				if(ret == 0)
 				{
@@ -307,7 +339,7 @@ int main_thread(SceSize args, void *argp)
 					break;
 				}
 
-				if(peekDebugChar(&ch) && (ch == 3))
+				if(!g_context.crash_monitor && peekDebugChar(&ch) && (ch == 3))
 				{
 					DEBUG_PRINTF("Break Issued\n");
 					intc = pspSdkDisableInterrupts();
@@ -363,14 +395,15 @@ int main_thread(SceSize args, void *argp)
 			printf("PSP GDB: module unload returned 0x%08X\n", error);
 		g_context.uid = -1;
 	}
-	if(finished)
+	if(finished && !g_context.crash_monitor)
 		GdbSendExit(g_context.start_status < 0 ? 1 : 0);
 
 delete_mbox:
 	sceKernelDeleteMbx(g_handler.mbox);
 	g_handler.mbox = -1;
 unregister:
-	usbAsyncUnregister(ASYNC_GDB);
+	if(!g_context.crash_monitor)
+		usbAsyncUnregister(ASYNC_GDB);
 unload:
 	if(!g_context.started && g_context.uid >= 0)
 		sceKernelUnloadModule(g_context.uid);

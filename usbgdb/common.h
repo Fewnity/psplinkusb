@@ -23,6 +23,8 @@ struct GdbContext
 	int started;
 	int terminate;
 	int start_status;
+	int crash_report;
+	int crash_monitor;
 	struct PsplinkContext ctx;
 	int elf;
 };
