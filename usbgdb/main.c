@@ -25,12 +25,12 @@
 #include <usbasync.h>
 #include "common.h"
 
-PSP_MODULE_INFO("GDBServer", PSP_MODULE_KERNEL, 1, 1);
+PSP_MODULE_INFO("PspSdkGdb", PSP_MODULE_KERNEL, 1, 1);
 
 #define GDB_POLL_TIMEOUT 1000000
 
 struct AsyncEndpoint g_endp;
-DebugEventHandler g_handler;
+DebugEventHandler g_handler = { .mbox = -1 };
 struct GdbContext g_context;
 SceUID g_thid = -1;
 
@@ -246,6 +246,7 @@ int main_thread(SceSize args, void *argp)
 	SceUID thids[20];
 	int count;
 	int intc;
+	int finished = 0;
 
 	printf("PSPLink USB GDBServer (c) 2k7 TyRaNiD\n");
 	if(!initialise(args, argp))
@@ -257,7 +258,7 @@ int main_thread(SceSize args, void *argp)
 	if(usbAsyncRegister(ASYNC_GDB, &g_endp) < 0)
 	{
 		printf("Could not register GDB provider\n");
-		sceKernelExitDeleteThread(0);
+		goto unload;
 	}
 
 	usbWaitForConnect();
@@ -269,13 +270,13 @@ int main_thread(SceSize args, void *argp)
 	if(g_handler.mbox < 0)
 	{
 		printf("Could not create message box\n");
-		sceKernelExitDeleteThread(0);
+		goto unregister;
 	}
 
 	if(debugRegisterEventHandler(&g_handler) < 0)
 	{
 		printf("Could not register event handler\n");
-		sceKernelExitDeleteThread(0);
+		goto delete_mbox;
 	}
 
 	if(GdbHandleException(&g_context.ctx))
@@ -299,11 +300,17 @@ int main_thread(SceSize args, void *argp)
 			{
 				unsigned char ch;
 
+				count = psplinkReferThreadsByModule(SCE_KERNEL_TMID_Thread, g_context.uid, thids, 20);
+				if(count == 0)
+				{
+					finished = 1;
+					break;
+				}
+
 				if(peekDebugChar(&ch) && (ch == 3))
 				{
 					DEBUG_PRINTF("Break Issued\n");
 					intc = pspSdkDisableInterrupts();
-					count = psplinkReferThreadsByModule(SCE_KERNEL_TMID_Thread, g_context.uid, thids, 20);
 					if(count > 0)
 					{
 						/* We just break the first thread */
@@ -327,6 +334,47 @@ int main_thread(SceSize args, void *argp)
 	}
 
 	debugUnregisterEventHandler(&g_handler);
+
+	/* Remove the target's traps before freeing or resuming its text. */
+	for(int i = 0; i < DEBUG_MAX_BPS; ++i)
+	{
+		struct Breakpoint *bp = debugFindBPByIndex(i);
+		if(bp && bp->addr >= g_handler.membase && bp->addr < g_handler.memtop)
+			debugDeleteBP(bp->addr);
+	}
+
+	if(g_context.terminate)
+	{
+		count = psplinkReferThreadsByModule(SCE_KERNEL_TMID_Thread, g_context.uid, thids, 20);
+		for(int i = 0; i < count; ++i)
+			sceKernelTerminateDeleteThread(thids[i]);
+	}
+	if(finished || g_context.terminate || !g_context.started)
+	{
+		if(g_context.started && g_context.start_status >= 0)
+		{
+			int status = 0;
+			int error = sceKernelStopModule(g_context.uid, 0, NULL, &status, NULL);
+			if(error < 0 || status != 0)
+				printf("PSP GDB: module stop returned 0x%08X (status 0x%08X)\n", error, status);
+		}
+		int error = sceKernelUnloadModule(g_context.uid);
+		if(error < 0)
+			printf("PSP GDB: module unload returned 0x%08X\n", error);
+		g_context.uid = -1;
+	}
+	if(finished)
+		GdbSendExit(g_context.start_status < 0 ? 1 : 0);
+
+delete_mbox:
+	sceKernelDeleteMbx(g_handler.mbox);
+	g_handler.mbox = -1;
+unregister:
+	usbAsyncUnregister(ASYNC_GDB);
+unload:
+	if(!g_context.started && g_context.uid >= 0)
+		sceKernelUnloadModule(g_context.uid);
+	g_thid = -1;
 	sceKernelExitDeleteThread(0);
 
 	return 0;
@@ -353,7 +401,8 @@ void stop_gdb(void)
 	}
 
 	/* Cancel mbx receive, should then force the thread to exit */
-	sceKernelCancelReceiveMbx(g_handler.mbox, NULL);
+	if(g_handler.mbox >= 0)
+		sceKernelCancelReceiveMbx(g_handler.mbox, NULL);
 }
 
 /* Module stop entry */

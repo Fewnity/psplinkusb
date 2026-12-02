@@ -43,13 +43,14 @@ static int putpacket(unsigned char *buffer)
 	unsigned char checksum;
 	int count;
 	unsigned char ch;
-	int i = 0;
+	int i;
 
 	/*
 	 * $<packet info>#<checksum>.
 	 */
 
 	do {
+		i = 0;
 		outputbuffer[i++] = '$';
 		checksum = 0;
 		count = 0;
@@ -79,6 +80,12 @@ static int putpacket(unsigned char *buffer)
 	while ((ch & 0x7f) != '+');
 
 	return 1;
+}
+
+void GdbSendExit(unsigned int status)
+{
+	unsigned char reply[] = { 'W', hexchars[(status >> 4) & 15], hexchars[status & 15], 0 };
+	putpacket(reply);
 }
 
 /*
@@ -579,7 +586,7 @@ int GdbHandleException (struct PsplinkContext *ctx)
 				/* Ensure any pending memory is flushed before we start the module */
 				sceKernelDcacheWritebackInvalidateAll();
 				sceKernelIcacheInvalidateAll();
-				sceKernelStartModule(g_context.uid, g_context.args, g_context.argp, &status, NULL);
+				g_context.start_status = sceKernelStartModule(g_context.uid, g_context.args, g_context.argp, &status, NULL);
 
 				g_context.started = 1;
 			}
@@ -596,6 +603,7 @@ int GdbHandleException (struct PsplinkContext *ctx)
 			break;
 
 		case 'D':
+			strcpy(output, "OK");
 			putpacket((unsigned char *) output);
 			ctx->cont = PSP_EXCEPTION_CONTINUE;
 			ret = 0;
@@ -734,14 +742,17 @@ int GdbHandleException (struct PsplinkContext *ctx)
 		case 'z': handle_bp(&input[1], 0);
 				  break;
 
-		/*
-		 * kill the program; let us try to restart the machine
-		 * Reset the whole machine.
-		 */
+		case 'v':
+			if(strncmp(input, "vKill;", 6) != 0)
+				break;
+			strcpy(output, "OK");
+			putpacket((unsigned char *) output);
+			/* Fall through to the same module-only cleanup as a legacy kill. */
 		case 'k':
-		case 'r':	
-				  psplinkReset();
-			break;
+			g_context.terminate = 1;
+			ctx->cont = PSP_EXCEPTION_EXIT;
+			ret = 0;
+			goto restart;
 
 		default:
 			break;

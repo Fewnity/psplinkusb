@@ -21,11 +21,14 @@ struct GdbContext
 	SceUID uid;
 	SceKernelModuleInfo info;
 	int started;
+	int terminate;
+	int start_status;
 	struct PsplinkContext ctx;
 	int elf;
 };
 
 extern struct GdbContext g_context;
+void GdbSendExit(unsigned int status);
 
 /* Define ELF types */
 typedef u32 Elf32_Addr; 
