@@ -1,3 +1,6 @@
+#ifdef PSPLINK_PSP_SDK
+#include "webget_native.h"
+#else
 /*
  * PSPLINK
  * -----------------------------------------------------------------------
@@ -8,17 +11,25 @@
  * Copyright (c) 2005 James F <tyranid@gmail.com>
  *
  */
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
+#endif
 #include <stdio.h>
 #include <string.h>
 #include <curl/curl.h>
 
 /* Define the module info section */
 PSP_MODULE_INFO("webget", 0, 1, 1);
+#ifndef PSPLINK_PSP_SDK
 PSP_MAIN_THREAD_NAME("WebGet");
+#endif
 
 /* Define the main thread's attribute value (optional) */
+#ifndef PSPLINK_PSP_SDK
 PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER);
+#endif
 
 #define WRITEBUF_SIZE (512*1024)
 
@@ -147,3 +158,5 @@ int main(int argc, char *argv[])
 
 	return 0;
 }
+
+#endif

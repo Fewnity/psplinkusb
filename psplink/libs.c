@@ -8,6 +8,9 @@
  * Copyright (c) 2005 James F <tyranid@gmail.com>
  *
  */
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspsysmem_kernel.h>
@@ -15,6 +18,7 @@
 #include <pspmoduleexport.h>
 #include <psploadcore.h>
 #include <pspsdk.h>
+#endif
 #include <stdio.h>
 #include <string.h>
 #include "util.h"

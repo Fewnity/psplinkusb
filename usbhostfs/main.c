@@ -8,16 +8,25 @@
  * Copyright (c) 2006 James F <tyranid@gmail.com>
  *
  */
+#include "../platform/callbacks.h"
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspkdebug.h>
 #include <pspkerror.h>
 #include <pspsdk.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspusb.h>
 #include <pspusbbus.h>
+#endif
 #include "usbhostfs.h"
 #include "usbasync.h"
 
@@ -241,6 +250,8 @@ int usb_request(int arg1, int arg2, struct DeviceRequest *req)
 			req->wLength);
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(usb_request);
+
 
 /* Unknown callback */
 int func28(int arg1, int arg2, int arg3)
@@ -248,6 +259,8 @@ int func28(int arg1, int arg2, int arg3)
 	DEBUG_PRINTF("func28 a1 %08X, a2 %08X, a3 %08X\n", arg1, arg2, arg3);
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(func28);
+
 
 /* Attach callback, speed 1=full, 2=hi  */
 int usb_attach(int speed, void *arg2, void *arg3)
@@ -257,6 +270,8 @@ int usb_attach(int speed, void *arg2, void *arg3)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(usb_attach);
+
 
 /* Detach callback */
 int usb_detach(int arg1, int arg2, int arg3)
@@ -266,6 +281,8 @@ int usb_detach(int arg1, int arg2, int arg3)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(usb_detach);
+
 
 /* Forward define the driver structure */
 extern struct UsbDriver g_driver;
@@ -282,6 +299,8 @@ int bulkin_req_done(struct UsbdDeviceReq *req, int arg2, int arg3)
 	sceKernelSetEventFlag(g_transevent, USB_TRANSEVENT_BULKIN_DONE);
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(bulkin_req_done);
+
 
 /* Callback for when a bulkout request is done */
 int bulkout_req_done(struct UsbdDeviceReq *req, int arg2, int arg3)
@@ -292,6 +311,8 @@ int bulkout_req_done(struct UsbdDeviceReq *req, int arg2, int arg3)
 	sceKernelSetEventFlag(g_transevent, USB_TRANSEVENT_BULKOUT_DONE);
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(bulkout_req_done);
+
 
 /* Callback for when a bulkout request is done */
 int async_req_done(struct UsbdDeviceReq *req, int arg2, int arg3)
@@ -302,6 +323,8 @@ int async_req_done(struct UsbdDeviceReq *req, int arg2, int arg3)
 	sceKernelSetEventFlag(g_mainevent, USB_EVENT_ASYNC);
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(async_req_done);
+
 
 /* Setup a bulkin request */
 int set_bulkin_req(void *data, int size)
@@ -311,7 +334,7 @@ int set_bulkin_req(void *data, int size)
 	g_bulkin_req.endp = &endp[1];
 	g_bulkin_req.data = data;
 	g_bulkin_req.size = size;
-	g_bulkin_req.func = bulkin_req_done;
+	g_bulkin_req.func = PSPLINK_FIRMWARE_FUNC(bulkin_req_done);
 	sceKernelClearEventFlag(g_transevent, ~USB_TRANSEVENT_BULKIN_DONE);
 	return sceUsbbdReqSend(&g_bulkin_req);
 }
@@ -340,7 +363,7 @@ int set_bulkout_req(void *data, int size)
 	g_bulkout_req.endp = &endp[2];
 	g_bulkout_req.data = (void *) addr;
 	g_bulkout_req.size = size;
-	g_bulkout_req.func = bulkout_req_done;
+	g_bulkout_req.func = PSPLINK_FIRMWARE_FUNC(bulkout_req_done);
 	sceKernelClearEventFlag(g_transevent, ~USB_TRANSEVENT_BULKOUT_DONE);
 	return sceUsbbdReqRecv(&g_bulkout_req);
 }
@@ -697,7 +720,7 @@ int set_ayncreq(void *data, int size)
 	g_async_req.endp = &endp[3];
 	g_async_req.data = (void *) addr;
 	g_async_req.size = size;
-	g_async_req.func = async_req_done;
+	g_async_req.func = PSPLINK_FIRMWARE_FUNC(async_req_done);
 	sceKernelClearEventFlag(g_mainevent, ~USB_EVENT_ASYNC);
 	return sceUsbbdReqRecv(&g_async_req);
 }
@@ -1148,6 +1171,8 @@ int usb_thread(SceSize size, void *argp)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(usb_thread);
+
 
 /* USB start function */
 int start_func(int size, void *p)
@@ -1227,7 +1252,7 @@ int start_func(int size, void *p)
 		return -1;
 	}
 
-	g_thid = sceKernelCreateThread("USBThread", usb_thread, 10, 0x10000, 0, NULL);
+	g_thid = sceKernelCreateThread("USBThread", PSPLINK_FIRMWARE_FUNC(usb_thread), 10, 0x10000, 0, NULL);
 	if(g_thid < 0)
 	{
 		MODPRINTF("Couldn't create usb thread %08X\n", g_thid);
@@ -1246,6 +1271,8 @@ int start_func(int size, void *p)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(start_func);
+
 
 /* USB stop function */
 int stop_func(int size, void *p)
@@ -1286,6 +1313,8 @@ int stop_func(int size, void *p)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(stop_func);
+
 
 /* USB host driver */
 struct UsbDriver g_driver = 
@@ -1296,10 +1325,10 @@ struct UsbDriver g_driver =
 	&intp,
 	NULL, NULL, NULL, NULL,
 	(struct StringDescriptor *) strp,
-	usb_request, func28, usb_attach, usb_detach,
+	PSPLINK_FIRMWARE_FUNC(usb_request), PSPLINK_FIRMWARE_FUNC(func28), PSPLINK_FIRMWARE_FUNC(usb_attach), PSPLINK_FIRMWARE_FUNC(usb_detach),
 	0, 
-	start_func,
-	stop_func,
+	PSPLINK_FIRMWARE_FUNC(start_func),
+	PSPLINK_FIRMWARE_FUNC(stop_func),
 	NULL
 };
 

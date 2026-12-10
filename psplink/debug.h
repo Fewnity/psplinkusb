@@ -11,7 +11,11 @@
 #ifndef __DEBUGINC_H__
 #define __DEBUGINC_H__
 
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
+#endif
 #include "exception.h"
 
 #define DEBUG_MAX_BPS 32

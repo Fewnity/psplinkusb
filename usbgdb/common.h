@@ -11,7 +11,11 @@
 #ifndef __COMMON_H__
 #define __COMMON_H__
 
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <psptypes.h>
+#endif
 #include <exception.h>
 
 struct GdbContext 
@@ -30,6 +34,7 @@ struct GdbContext
 };
 
 extern struct GdbContext g_context;
+extern volatile int g_stopping;
 void GdbSendExit(unsigned int status);
 
 /* Define ELF types */
@@ -71,6 +76,7 @@ int GdbWriteByte(char val, unsigned char *dest);
 int GdbHandleException (struct PsplinkContext *ctx);
 int putDebugChar(unsigned char ch);
 int getDebugChar(unsigned char *ch);
+int getDebugCharTimeout(unsigned char *ch, int timeout);
 int peekDebugChar(unsigned char *ch);
 int  writeDebugData(void *data, int len);
 

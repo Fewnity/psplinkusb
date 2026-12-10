@@ -8,6 +8,10 @@
  * Copyright (c) 2006 James F <tyranid@gmail.com>
  *
  */
+#include "../../platform/callbacks.h"
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspkdebug.h>
@@ -18,6 +22,7 @@
 #include <pspdisplay.h>
 #include <pspdisplay_kernel.h>
 #include <psputilsforkernel.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -32,7 +37,11 @@ PSP_MODULE_INFO("RemoteJoy", PSP_MODULE_KERNEL, 1, 1);
 #ifdef BUILD_PLUGIN
 #define HOSTFSDRIVER_NAME "USBHostFSDriver"
 #define HOSTFSDRIVER_PID  (0x1C9)
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspusb.h>
+#endif
 #endif
 
 #define SCREEN_WAIT_TIMEOUT (100*1000)
@@ -143,6 +152,8 @@ int ctrl_hook_func(SceCtrlData *pad_data, int count, int type)
 	return ret;
 }
 
+PSPLINK_DECLARE_CALLBACK(ctrl_hook_func);
+
 int hook_ctrl_function(unsigned int* jump)
 {
 	unsigned int target;
@@ -158,7 +169,7 @@ int hook_ctrl_function(unsigned int* jump)
 
 	g_ctrl_common = (void*) GET_JUMP_TARGET(inst);
 
-	func = (unsigned int) ctrl_hook_func;
+	func = (unsigned int) PSPLINK_FIRMWARE_FUNC(ctrl_hook_func);
 	func = (func & 0x0FFFFFFF) >> 2;
 	_sw(0x0C000000 | func, target+8);
 
@@ -258,7 +269,7 @@ void reduce_32bpp(u32 *addr)
 	}
 }
 
-void set_frame_buf(void *topaddr, int bufferwidth, int pixelformat, int sync)
+int set_frame_buf(void *topaddr, int bufferwidth, int pixelformat, int sync)
 {
 	unsigned int k1;
 
@@ -278,8 +289,10 @@ void set_frame_buf(void *topaddr, int bufferwidth, int pixelformat, int sync)
 	}
 	psplinkSetK1(k1);
 
-	sceDisplaySetFrameBufferInternal(2, topaddr, bufferwidth, pixelformat, sync);
+	return sceDisplaySetFrameBufferInternal(2, topaddr, bufferwidth, pixelformat, sync);
 }
+
+PSPLINK_DECLARE_CALLBACK(set_frame_buf);
 
 inline static int build_frame(void)
 {
@@ -371,7 +384,7 @@ int screen_thread(SceSize args, void *argp)
 	p = (u32*) sceDisplaySetFrameBuf;
 
 	baseaddr = GET_JUMP_TARGET(*p);
-	func = (unsigned int) set_frame_buf;
+	func = (unsigned int) PSPLINK_FIRMWARE_FUNC(set_frame_buf);
 	func = (func & 0x0FFFFFFF) >> 2;
 	_sw(0x08000000 | func, baseaddr);
 	_sw(0, baseaddr+4);
@@ -439,6 +452,8 @@ int screen_thread(SceSize args, void *argp)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(screen_thread);
+
 
 void do_screen_cmd(unsigned int value)
 {
@@ -476,7 +491,7 @@ void do_screen_cmd(unsigned int value)
 				return;
 			}
 
-			g_scrthid = sceKernelCreateThread("ScreenThread", screen_thread, 16, 0x800, PSP_THREAD_ATTR_VFPU, NULL);
+			g_scrthid = sceKernelCreateThread("ScreenThread", PSPLINK_FIRMWARE_FUNC(screen_thread), 16, 0x800, PSP_THREAD_ATTR_VFPU, NULL);
 			if(g_scrthid >= 0)
 			{
 				sceKernelStartThread(g_scrthid, 0, NULL);
@@ -609,6 +624,8 @@ int main_thread(SceSize args, void *argp)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(main_thread);
+
 
 /* Entry point */
 int module_start(SceSize args, void *argp)
@@ -619,7 +636,7 @@ int module_start(SceSize args, void *argp)
 	g_currjoy.Lx = 0x80;
 	g_currjoy.Ly = 0x80;
 	/* Create a high priority thread */
-	thid = sceKernelCreateThread("RemoteJoy", main_thread, 15, 0x800, 0, NULL);
+	thid = sceKernelCreateThread("RemoteJoy", PSPLINK_FIRMWARE_FUNC(main_thread), 15, 0x800, 0, NULL);
 	if(thid >= 0)
 	{
 		sceKernelStartThread(thid, args, argp);

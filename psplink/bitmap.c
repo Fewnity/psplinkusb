@@ -9,8 +9,12 @@
  *
  */
 
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdisplay.h>
+#endif
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>

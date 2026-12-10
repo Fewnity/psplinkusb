@@ -1,3 +1,8 @@
+#ifdef PSPLINK_PSP_SDK
+#define PSPLINK_C_ARG_AREA 16
+#else
+#define PSPLINK_C_ARG_AREA 0
+#endif
 
 	.set noreorder
 	.set noat
@@ -81,69 +86,69 @@ psplinkGetCop0:
 	mfc0	$v0, $31
 	sw		$v0, 124($a0)
 	addiu	$a0, $a0, 128
-	cfc0	$v0, $0
+	.word 0x40420000 # cfc0 $v0, $0
 	sw		$v0, 0($a0)
-	cfc0	$v0, $1
+	.word 0x40420800 # cfc0 $v0, $1
 	sw		$v0, 4($a0)
-	cfc0	$v0, $2
+	.word 0x40421000 # cfc0 $v0, $2
 	sw		$v0, 8($a0)
-	cfc0	$v0, $3
+	.word 0x40421800 # cfc0 $v0, $3
 	sw		$v0, 12($a0)
-	cfc0	$v0, $4
+	.word 0x40422000 # cfc0 $v0, $4
 	sw		$v0, 16($a0)
-	cfc0	$v0, $5
+	.word 0x40422800 # cfc0 $v0, $5
 	sw		$v0, 20($a0)
-	cfc0	$v0, $6
+	.word 0x40423000 # cfc0 $v0, $6
 	sw		$v0, 24($a0)
-	cfc0	$v0, $7
+	.word 0x40423800 # cfc0 $v0, $7
 	sw		$v0, 28($a0)
-	cfc0	$v0, $8
+	.word 0x40424000 # cfc0 $v0, $8
 	sw		$v0, 32($a0)
-	cfc0	$v0, $9
+	.word 0x40424800 # cfc0 $v0, $9
 	sw		$v0, 36($a0)
-	cfc0	$v0, $10
+	.word 0x40425000 # cfc0 $v0, $10
 	sw		$v0, 40($a0)
-	cfc0	$v0, $11
+	.word 0x40425800 # cfc0 $v0, $11
 	sw		$v0, 44($a0)
-	cfc0	$v0, $12
+	.word 0x40426000 # cfc0 $v0, $12
 	sw		$v0, 48($a0)
-	cfc0	$v0, $13
+	.word 0x40426800 # cfc0 $v0, $13
 	sw		$v0, 52($a0)
-	cfc0	$v0, $14
+	.word 0x40427000 # cfc0 $v0, $14
 	sw		$v0, 56($a0)
-	cfc0	$v0, $15
+	.word 0x40427800 # cfc0 $v0, $15
 	sw		$v0, 60($a0)
-	cfc0	$v0, $16
+	.word 0x40428000 # cfc0 $v0, $16
 	sw		$v0, 64($a0)
-	cfc0	$v0, $17
+	.word 0x40428800 # cfc0 $v0, $17
 	sw		$v0, 68($a0)
-	cfc0	$v0, $18
+	.word 0x40429000 # cfc0 $v0, $18
 	sw		$v0, 72($a0)
-	cfc0	$v0, $19
+	.word 0x40429800 # cfc0 $v0, $19
 	sw		$v0, 76($a0)
-	cfc0	$v0, $20
+	.word 0x4042a000 # cfc0 $v0, $20
 	sw		$v0, 80($a0)
-	cfc0	$v0, $21
+	.word 0x4042a800 # cfc0 $v0, $21
 	sw		$v0, 84($a0)
-	cfc0	$v0, $22
+	.word 0x4042b000 # cfc0 $v0, $22
 	sw		$v0, 88($a0)
-	cfc0	$v0, $23
+	.word 0x4042b800 # cfc0 $v0, $23
 	sw		$v0, 92($a0)
-	cfc0	$v0, $24
+	.word 0x4042c000 # cfc0 $v0, $24
 	sw		$v0, 96($a0)
-	cfc0	$v0, $25
+	.word 0x4042c800 # cfc0 $v0, $25
 	sw		$v0, 100($a0)
-	cfc0	$v0, $26
+	.word 0x4042d000 # cfc0 $v0, $26
 	sw		$v0, 104($a0)
-	cfc0	$v0, $27
+	.word 0x4042d800 # cfc0 $v0, $27
 	sw		$v0, 108($a0)
-	cfc0	$v0, $28
+	.word 0x4042e000 # cfc0 $v0, $28
 	sw		$v0, 112($a0)
-	cfc0	$v0, $29
+	.word 0x4042e800 # cfc0 $v0, $29
 	sw		$v0, 116($a0)
-	cfc0	$v0, $30
+	.word 0x4042f000 # cfc0 $v0, $30
 	sw		$v0, 120($a0)
-	cfc0	$v0, $31
+	.word 0x4042f800 # cfc0 $v0, $31
 	sw		$v0, 124($a0)
 	jr		$ra
 	nop
@@ -166,8 +171,10 @@ _apiHookEntry:
 	sw		$t1, 24($sp)
 	sw		$v0, 28($sp)
 	move	$a0, $v0		# Copy api hook number into first arg
+	addiu $sp, $sp, -PSPLINK_C_ARG_AREA
 	jal		_apiHookHandle
-	addiu	$a1, $sp, 4		# Copy pointer to args into second arg
+	addiu $a1, $sp, (4+PSPLINK_C_ARG_AREA)		# Copy pointer to args into second arg
+	addiu $sp, $sp, PSPLINK_C_ARG_AREA
 
 	lw		$a0, 4($sp)  # Restore args
 	lw		$a1, 8($sp)
@@ -184,8 +191,10 @@ _apiHookEntry:
 	sw		$v1, 8($sp)
 	lw		$a0, 28($sp)	# Load hook address
 
+	addiu $sp, $sp, -PSPLINK_C_ARG_AREA
 	jal		_apiHookReturn  # Print return values
-	addiu	$a1, $sp, 4		# Copy pointer to return values into second arg
+	addiu $a1, $sp, (4+PSPLINK_C_ARG_AREA)		# Copy pointer to return values into second arg
+	addiu $sp, $sp, PSPLINK_C_ARG_AREA
 
 	lw		$v0, 4($sp)		# Restore return values
 	lw		$v1, 8($sp)

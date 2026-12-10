@@ -8,6 +8,9 @@
  * Copyright (c) 2005 James F <tyranid@gmail.com>
  *
  */
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspsysmem_kernel.h>
@@ -16,6 +19,7 @@
 #include <psploadcore.h>
 #include <pspthreadman_kernel.h>
 #include <pspsdk.h>
+#endif
 #include <stdio.h>
 #include <string.h>
 #include "util.h"
@@ -97,10 +101,14 @@ void *find_syscall_addr(unsigned int addr)
 	int size;
 	int i;
 
+	#ifdef PSPLINK_PSP_SDK
+	ptr = (void **)psplinkSdkReadSyscallTable();
+#else
 	asm(
 			"cfc0 %0, $12\n"
 			: "=r"(ptr)
 	   );
+#endif
 
 	if(!ptr)
 	{

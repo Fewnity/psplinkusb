@@ -9,18 +9,27 @@
  * Copyright (c) 2005 Julian T <lovely@crm114.net>
  *
  */
+#include "../platform/callbacks.h"
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspkdebug.h>
 #include <pspsdk.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspumd.h>
 #include <psputilsforkernel.h>
 #include <pspsysmem_kernel.h>
 #include <pspthreadman_kernel.h>
 #include <psploadexec_kernel.h>
+#endif
 #include <usbhostfs.h>
 #include "memoryUID.h"
 #include "psplink.h"
@@ -35,6 +44,7 @@
 #include "libs.h"
 #include "modload.h"
 #include "decodeaddr.h"
+#include "buttons.h"
 
 PSP_MODULE_INFO("PSPLINK", 0x1000, 1, 1);
 
@@ -116,6 +126,8 @@ int reset_thread(SceSize args, void *argp)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(reset_thread);
+
 
 void exit_reset(void)
 {
@@ -126,7 +138,7 @@ void exit_reset(void)
 		/* Create a new thread to do the reset */
 		SceUID thid;
 
-		thid = sceKernelCreateThread("PspLinkReset", reset_thread, 8, 4*1024, 0, NULL);
+		thid = sceKernelCreateThread("PspLinkReset", PSPLINK_FIRMWARE_FUNC(reset_thread), 8, 4*1024, 0, NULL);
 		if(thid >= 0)
 		{
 			sceKernelStartThread(thid, 0, NULL);
@@ -373,14 +385,19 @@ int main_thread(SceSize args, void *argp)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(main_thread);
+
 
 /* Entry point */
 int module_start(SceSize args, void *argp)
 {
 	int thid;
+	int buttons_status = psplinkStartExitButtons();
+	if (buttons_status < 0)
+		Kprintf("PSPLINK: local exit shortcut unavailable (%08X)\n", buttons_status);
 
 	/* Create a high priority thread */
-	thid = sceKernelCreateThread("PspLink", main_thread, 8, 64*1024, 0, NULL);
+	thid = sceKernelCreateThread("PspLink", PSPLINK_FIRMWARE_FUNC(main_thread), 8, 64*1024, 0, NULL);
 	if(thid >= 0)
 	{
 		sceKernelStartThread(thid, args, argp);

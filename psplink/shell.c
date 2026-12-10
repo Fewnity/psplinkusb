@@ -10,10 +10,15 @@
  *
  */
 
+#include "../platform/callbacks.h"
 #include <stdio.h>
+#include "../platform/fields.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspsdk.h>
@@ -27,6 +32,7 @@
 #include <pspthreadman_kernel.h>
 #include <pspintrman_kernel.h>
 #include <psppower.h>
+#endif
 #include <usbhostfs.h>
 #include <usbasync.h>
 #include "memoryUID.h"
@@ -66,6 +72,11 @@ void psplinkPrintPrompt(void)
 {
 	SHELL_PRINT_CMD(SHELL_CMD_CWD, "%s", g_context.currdir);
 	SHELL_PRINT_CMD(SHELL_CMD_SUCCESS, "0x%08X", 0);
+}
+
+static void psplinkInvalidateCacheRange(const void *addr, unsigned int size)
+{
+	sceKernelDcacheInvalidateRange(addr, size);
 }
 
 static SceUID get_module_uid(const char *name)
@@ -805,6 +816,8 @@ int thread_event_handler(int mask, SceUID thid, void *common)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(thread_event_handler);
+
 
 static int thmon_cmd(int argc, char **argv, unsigned int *vRet)
 {
@@ -855,7 +868,7 @@ static int thmon_cmd(int argc, char **argv, unsigned int *vRet)
 		mask = THREAD_CREATE | THREAD_START | THREAD_EXIT | THREAD_DELETE;
 	}
 
-	ev = sceKernelRegisterThreadEventHandler("PSPLINK_THEV", uid, mask, thread_event_handler, NULL);
+	ev = sceKernelRegisterThreadEventHandler("PSPLINK_THEV", uid, mask, PSPLINK_FIRMWARE_FUNC(thread_event_handler), NULL);
 	g_context.thevent = ev;
 
 	return CMD_OK;
@@ -1003,7 +1016,7 @@ static int print_modinfo(SceUID uid, int verbose, const char *opts)
 	if(ret >= 0)
 	{
 		int i;
-		SHELL_PRINT("UID: 0x%08X Attr: %04X - Name: %s\n", uid, info.attribute, info.name);
+		SHELL_PRINT("UID: 0x%08X Attr: %04X - Name: %s\n", uid, PSPLINK_MODULE_ATTR(info), PSPLINK_MODULE_NAME(info));
 		if(verbose)
 		{
 			SHELL_PRINT("Entry: 0x%08X - GP: 0x%08X - TextAddr: 0x%08X\n", info.entry_addr,
@@ -1464,7 +1477,7 @@ static int modload_cmd(int argc, char **argv, unsigned int *vRet)
 		}
 		else
 		{
-			SHELL_PRINT("Module Load '%s' UID: 0x%08X Name: %s\n", path, modid, info.name);
+			SHELL_PRINT("Module Load '%s' UID: 0x%08X Name: %s\n", path, modid, PSPLINK_MODULE_NAME(info));
 		}
 		*vRet = modid;
 	}
@@ -1536,7 +1549,7 @@ static int ldstart_cmd(int argc, char **argv, unsigned int *vRet)
 				}
 				else
 				{
-					SHELL_PRINT("Load/Start %s UID: 0x%08X Name: %s\n", path, modid, info.name);
+					SHELL_PRINT("Load/Start %s UID: 0x%08X Name: %s\n", path, modid, PSPLINK_MODULE_NAME(info));
 				}
 			}
 			else
@@ -1747,9 +1760,9 @@ static int list_dir(const char *name)
 
 			sprintf(p, " %8d ", (int) dir.d_stat.st_size);
 			p += strlen(p);
-			sprintf(p, "%02d-%02d-%04d %02d:%02d ", dir.d_stat.sce_st_ctime.day, 
-					dir.d_stat.sce_st_ctime.month, dir.d_stat.sce_st_ctime.year,
-					dir.d_stat.sce_st_ctime.hour, dir.d_stat.sce_st_ctime.minute);
+			sprintf(p, "%02d-%02d-%04d %02d:%02d ", PSPLINK_STAT_CTIME(dir.d_stat).day,
+					PSPLINK_STAT_CTIME(dir.d_stat).month, PSPLINK_STAT_CTIME(dir.d_stat).year,
+					PSPLINK_STAT_CTIME(dir.d_stat).hour, PSPLINK_STAT_CTIME(dir.d_stat).minute);
 			p += strlen(p);
 			sprintf(p, "%s", dir.d_name);
 			SHELL_PRINT("%s\n", buffer);
@@ -3204,7 +3217,7 @@ static int dcache_cmd(int argc, char **argv, unsigned int *vRet)
 	else if(strcmp(argv[0], "i") == 0)
 	{
 		cacheall = sceKernelDcacheInvalidateAll;
-		cacherange = sceKernelDcacheInvalidateRange;
+		cacherange = psplinkInvalidateCacheRange;
 	}
 	else if(strcmp(argv[0], "wi") == 0)
 	{
@@ -3946,6 +3959,8 @@ int call_thread(SceSize args, void *argp)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(call_thread);
+
 
 static int call_cmd(int argc, char **argv, unsigned int *vRet)
 {
@@ -3977,7 +3992,7 @@ static int call_cmd(int argc, char **argv, unsigned int *vRet)
 		}
 		SHELL_PRINT("\n");
 
-		uid = sceKernelCreateThread("CallThread", call_thread, 0x18, 0x1000, 0, NULL);
+		uid = sceKernelCreateThread("CallThread", PSPLINK_FIRMWARE_FUNC(call_thread), 0x18, 0x1000, 0, NULL);
 		if(uid >= 0)
 		{
 			timeout = 1000000;
@@ -4016,9 +4031,9 @@ static void tab_do_uid(int argc, char **argv)
 		{
 			if(psplinkReferModule(ids[i], &info) == 0)
 			{
-				if(strncmp(info.name, name, namelen) == 0)
+				if(strncmp(PSPLINK_MODULE_NAME(info), name, namelen) == 0)
 				{
-					SHELL_PRINT_CMD(SHELL_CMD_TAB, "@%s", info.name);
+					SHELL_PRINT_CMD(SHELL_CMD_TAB, "@%s", PSPLINK_MODULE_NAME(info));
 				}
 			}
 		}
@@ -4109,7 +4124,7 @@ static void print_sym_info(SceUID uid)
 	ret = g_QueryModuleInfo(uid, &info);
 	if(ret >= 0)
 	{
-		SHELL_PRINT_CMD(SHELL_CMD_SYMLOAD, "%08X%08X%s", info.text_addr, sceKernelDevkitVersion(), info.name);
+		SHELL_PRINT_CMD(SHELL_CMD_SYMLOAD, "%08X%08X%s", info.text_addr, sceKernelDevkitVersion(), PSPLINK_MODULE_NAME(info));
 	}
 	enable_kprintf(1);
 

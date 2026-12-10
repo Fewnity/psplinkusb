@@ -10,17 +10,25 @@
  * $HeadURL: svn://svn.ps2dev.org/psp/trunk/psplinkusb/psplink/modload.c $
  * $Id: modload.c 2157 2007-01-29 22:50:26Z tyranid $
  */
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspsdk.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspusb.h>
 #include <pspusbstor.h>
 #include <pspumd.h>
 #include <psputilsforkernel.h>
 #include <pspsysmem_kernel.h>
+#endif
 #include <usbhostfs.h>
 #include "memoryUID.h"
 #include "psplink.h"

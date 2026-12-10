@@ -8,7 +8,11 @@
  * Copyright (c) 2006 James F
  *
  */
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
+#endif
 #include <usbasync.h>
 #include <stdio.h>
 
@@ -16,7 +20,9 @@
 PSP_MODULE_INFO("template", 0, 1, 1);
 
 /* Define the main thread's attribute value (optional) */
+#ifndef PSPLINK_PSP_SDK
 PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER);
+#endif
 
 struct AsyncEndpoint g_endp;
 

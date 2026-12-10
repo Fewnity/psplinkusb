@@ -12,10 +12,14 @@
 
 /* Based off the pspsdk tty code */
 
+#include "../platform/callbacks.h"
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspstdio.h>
-
+#endif
 static int g_initialised = 0;
 static PspDebugInputHandler g_stdin_handler = NULL;
 static PspDebugPrintHandler g_stdout_handler = NULL;
@@ -32,11 +36,15 @@ static int io_init(PspIoDrvArg *arg)
 {
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(io_init);
+
 
 static int io_exit(PspIoDrvArg *arg)
 {
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(io_exit);
+
 
 static int io_open(PspIoDrvFileArg *arg, char *file, int mode, SceMode mask)
 {
@@ -48,6 +56,8 @@ static int io_open(PspIoDrvFileArg *arg, char *file, int mode, SceMode mask)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(io_open);
+
 
 static int io_read(PspIoDrvFileArg *arg, char *data, int len)
 {
@@ -62,6 +72,8 @@ static int io_read(PspIoDrvFileArg *arg, char *data, int len)
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_read);
+
 
 static int io_write(PspIoDrvFileArg *arg, const char *data, int len)
 {
@@ -80,15 +92,17 @@ static int io_write(PspIoDrvFileArg *arg, const char *data, int len)
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_write);
+
 
 static PspIoDrvFuncs tty_funcs = 
 {
-	io_init,
-	io_exit,
-	io_open,
+	PSPLINK_FIRMWARE_FUNC(io_init),
+	PSPLINK_FIRMWARE_FUNC(io_exit),
+	PSPLINK_FIRMWARE_FUNC(io_open),
 	NULL,
-	io_read,
-	io_write,
+	PSPLINK_FIRMWARE_FUNC(io_read),
+	PSPLINK_FIRMWARE_FUNC(io_write),
 	NULL,
 	NULL,
 	NULL,

@@ -8,6 +8,10 @@
  * Copyright (c) 2006 James F <tyranid@gmail.com>
  *
  */
+#include "../../platform/callbacks.h"
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspkdebug.h>
@@ -17,9 +21,11 @@
 #include <pspsdk.h>
 #include <pspctrl.h>
 #include <psppower.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "../../psplink/buttons.h"
 
 PSP_MODULE_INFO("DebugMenu", PSP_MODULE_KERNEL, 1, 1);
 
@@ -27,6 +33,7 @@ PSP_MODULE_INFO("DebugMenu", PSP_MODULE_KERNEL, 1, 1);
 static SceUID g_eventflag = -1;
 
 void psplinkReset(void);
+void psplinkExitShell(void);
 
 struct MenuOption
 {
@@ -36,7 +43,7 @@ struct MenuOption
 
 void menu_exit_to_vsh(void)
 {
-	sceKernelExitGame();
+	psplinkExitShell();
 }
 
 void menu_power_off(void)
@@ -61,6 +68,8 @@ void button_callback(u32 curr, u32 last, void *arg)
 		sceKernelSetEventFlag(g_eventflag, START_MENU);
 	}
 }
+PSPLINK_DECLARE_CALLBACK(button_callback);
+
 
 void redraw_menu(int selected)
 {
@@ -68,7 +77,8 @@ void redraw_menu(int selected)
 
 	pspDebugScreenSetXY(0, 0);
 	pspDebugScreenSetTextColor(0xFFFFFFFF);
-	pspDebugScreenPuts("PSPLINK Debug Menu\n\n\n");
+	pspDebugScreenPuts("PSPLINK Debug Menu\n\n");
+	pspDebugScreenPuts(PSPLINK_EXIT_HINT "\n\n");
 	for(i = 0; i < opt_count; i++)
 	{
 		if(i == selected)
@@ -159,7 +169,7 @@ int main_thread(SceSize args, void *argp)
 	}
 
 	//sceCtrlRegisterButtonCallback(0, PSP_CTRL_HOME, button_callback, NULL);
-	sceCtrlRegisterButtonCallback(3, TRIGGER, button_callback, NULL);
+	sceCtrlRegisterButtonCallback(3, TRIGGER, PSPLINK_FIRMWARE_FUNC(button_callback), NULL);
 	while(1)
 	{
 		uint32_t bits;
@@ -184,13 +194,15 @@ error:
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(main_thread);
+
 
 /* Entry point */
 int module_start(SceSize args, void *argp)
 {
 	int thid;
 
-	thid = sceKernelCreateThread("DebugMenu", main_thread, 15, 0x800, 0, NULL);
+	thid = sceKernelCreateThread("DebugMenu", PSPLINK_FIRMWARE_FUNC(main_thread), 15, 0x800, 0, NULL);
 	if(thid >= 0)
 	{
 		sceKernelStartThread(thid, args, argp);

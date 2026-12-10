@@ -8,6 +8,10 @@
  * Copyright (c) 2006 James F <tyranid@gmail.com>
  *
  */
+#include "../platform/callbacks.h"
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspkdebug.h>
@@ -15,6 +19,7 @@
 #include <pspctrl.h>
 #include <psppower.h>
 #include <pspsyscon.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -24,16 +29,20 @@
 #include <usbhostfs.h>
 #include <usbasync.h>
 #include "common.h"
+#include "gdb-interrupt.h"
 #include "PspCrashReport.h"
 
 PSP_MODULE_INFO("PspSdkGdb", PSP_MODULE_KERNEL, 1, 1);
 
-#define GDB_POLL_TIMEOUT 1000000
+#define GDB_POLL_TIMEOUT 20000
+#define GDB_LIVENESS_TIMEOUT 1000000
+#define GDB_LIVENESS_POLLS (GDB_LIVENESS_TIMEOUT / GDB_POLL_TIMEOUT)
 
 struct AsyncEndpoint g_endp;
 DebugEventHandler g_handler = { .mbox = -1 };
 struct GdbContext g_context;
 SceUID g_thid = -1;
+volatile int g_stopping;
 
 int g_userend; // End address of the user memory
 
@@ -104,7 +113,6 @@ int initialise(SceSize args, void *argp)
 	}
 
 	g_context.uid = sceKernelLoadModule(argp, 0, NULL);
-	sceIoClose(fd);
 
 	if(g_context.uid < 0)
 	{
@@ -213,6 +221,12 @@ int putDebugChar(unsigned char ch)
 	return usbAsyncWrite(ASYNC_GDB, &ch, 1);
 }
 
+int getDebugCharTimeout(unsigned char *ch, int timeout)
+{
+    if(g_stopping)
+        return -1;
+    return usbAsyncReadWithTimeout(ASYNC_GDB, ch, 1, timeout);
+}
 int getDebugChar(unsigned char *ch)
 {
 	int ret = 0;
@@ -221,7 +235,9 @@ int getDebugChar(unsigned char *ch)
 
 	do
 	{
-		ret = usbAsyncRead(ASYNC_GDB, ch, 1);
+		if(g_stopping)
+			return 0;
+		ret = getDebugCharTimeout(ch, 100000);
 	}
 	while(ret < 1);
 
@@ -230,21 +246,12 @@ int getDebugChar(unsigned char *ch)
 
 int peekDebugChar(unsigned char *ch)
 {
-	int ret = 0;
-	int intc;
-
-	*ch = 0;
-	intc = pspSdkDisableInterrupts();
-	if(g_endp.size > 0)
-	{
-		*ch = g_endp.buffer[g_endp.read_pos];
-		ret = 1;
-	}
-	pspSdkEnableInterrupts(intc);
-
-	return ret;
+    int intc = pspSdkDisableInterrupts();
+    int interrupt = psplinkGdbPollInterrupt(&g_endp);
+    pspSdkEnableInterrupts(intc);
+    *ch = interrupt ? 3 : 0;
+    return interrupt;
 }
-
 int writeDebugData(void *data, int len)
 {
 	return usbAsyncWrite(ASYNC_GDB, data, len);
@@ -259,12 +266,13 @@ int main_thread(SceSize args, void *argp)
 	int count;
 	int intc;
 	int finished = 0;
+    unsigned int idle_polls = 0;
 
 	printf("PSPLink USB GDBServer (c) 2k7 TyRaNiD\n");
 	if(!initialise(args, argp))
 	{
 		printf("Usage: usbgdb.prx program [args]\n");
-		sceKernelExitDeleteThread(0);
+		goto unload;
 	}
 
 	if(!g_context.crash_monitor && usbAsyncRegister(ASYNC_GDB, &g_endp) < 0)
@@ -304,9 +312,9 @@ int main_thread(SceSize args, void *argp)
 
 	if(g_context.crash_monitor ? g_context.started : GdbHandleException(&g_context.ctx))
 	{
-		while(1)
+		while(!g_stopping)
 		{
-			timeout = GDB_POLL_TIMEOUT;
+			timeout = g_context.crash_monitor ? GDB_LIVENESS_TIMEOUT : GDB_POLL_TIMEOUT;
 			ret = debugWaitDebugEvent(&g_handler, &ctx, &timeout);
 			
 			if(ret == 0)
@@ -332,14 +340,20 @@ int main_thread(SceSize args, void *argp)
 			{
 				unsigned char ch;
 
-				count = psplinkReferThreadsByModule(SCE_KERNEL_TMID_Thread, g_context.uid, thids, 20);
+				/* Poll interrupts quickly; enumerate all module threads only for
+                 * an interrupt or once per second while idle. */
+                int interrupt = !g_context.crash_monitor && peekDebugChar(&ch) && ch == 3;
+                if(!interrupt && !g_context.crash_monitor && ++idle_polls < GDB_LIVENESS_POLLS)
+                    continue;
+                idle_polls = 0;
+                count = psplinkReferThreadsByModule(SCE_KERNEL_TMID_Thread, g_context.uid, thids, 20);
 				if(count == 0)
 				{
 					finished = 1;
 					break;
 				}
 
-				if(!g_context.crash_monitor && peekDebugChar(&ch) && (ch == 3))
+				if(interrupt)
 				{
 					DEBUG_PRINTF("Break Issued\n");
 					intc = pspSdkDisableInterrupts();
@@ -365,6 +379,9 @@ int main_thread(SceSize args, void *argp)
 		}
 	}
 
+	/* Initialization can clear g_context after an early stop request. */
+	if(g_stopping)
+		g_context.terminate = 1;
 	debugUnregisterEventHandler(&g_handler);
 
 	/* Remove the target's traps before freeing or resuming its text. */
@@ -407,48 +424,62 @@ unregister:
 unload:
 	if(!g_context.started && g_context.uid >= 0)
 		sceKernelUnloadModule(g_context.uid);
-	g_thid = -1;
+	/* Keep the ID until module_stop has observed thread termination. */
 	sceKernelExitDeleteThread(0);
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(main_thread);
+
 
 /* Entry point */
 int module_start(SceSize args, void *argp)
 {
-	/* Create a high priority thread */
-	g_thid = sceKernelCreateThread("GDBServer", main_thread, 15, 0x4000, 0, NULL);
-	if(g_thid >= 0)
-	{
-		sceKernelStartThread(g_thid, args, argp);
-	}
-
-	return 0;
+    g_stopping = 0;
+    g_thid = sceKernelCreateThread("GDBServer", PSPLINK_FIRMWARE_FUNC(main_thread), 15, 0x4000, 0, NULL);
+    if(g_thid < 0)
+        return g_thid;
+    int result = sceKernelStartThread(g_thid, args, argp);
+    if(result < 0)
+    {
+        sceKernelDeleteThread(g_thid);
+        g_thid = -1;
+    }
+    return result;
 }
 
-void stop_gdb(void)
+/* Request cleanup and refuse unloading while the worker still executes.
+ * A host can retry once the handler, traps and USB endpoint are released. */
+int stop_gdb(void)
 {
-	if(g_thid > 0)
-	{
-		sceKernelSuspendThread(g_thid);
-	}
+    SceKernelThreadInfo info;
+    SceUID thread = g_thid;
 
-	/* Cancel mbx receive, should then force the thread to exit */
-	if(g_handler.mbox >= 0)
-		sceKernelCancelReceiveMbx(g_handler.mbox, NULL);
+    g_stopping = 1;
+    g_context.terminate = 1;
+    if(g_handler.mbox >= 0)
+        sceKernelCancelReceiveMbx(g_handler.mbox, NULL);
+    if(thread < 0)
+        return 0;
+    /* module_stop holds ModuleMgr's worker. Our GDB worker needs ModuleMgr
+     * to unload its target, so this callback must never wait for it here.
+     * Refuse this unload and let the host retry after cleanup has finished. */
+    memset(&info, 0, sizeof(info));
+    info.size = sizeof(info);
+    if(sceKernelReferThreadStatus(thread, &info) < 0)
+    {
+        g_thid = -1;
+        return 0;
+    }
+    return SCE_KERNEL_ERROR_WAIT_TIMEOUT;
 }
 
-/* Module stop entry */
 int module_stop(SceSize args, void *argp)
 {
-	stop_gdb();
-
-	return 0;
+    return stop_gdb();
 }
 
 int module_reboot_before(SceSize args, void *argp)
 {
-	stop_gdb();
-
-	return 0;
+    return stop_gdb();
 }

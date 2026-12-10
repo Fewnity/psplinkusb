@@ -12,12 +12,25 @@
 /* Note: there is the odd small bit which comes from the gdb stubs/linux mips stub */
 /* As far as I am aware they didn't have an explicit license on them so... */
 
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#include "../platform/fields.h"
+#else
 #include <pspkernel.h>
+#endif
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspdebug.h>
 #include <pspsdk.h>
 #include <psputilsforkernel.h>
+#endif
 #include <string.h>
+#ifdef PSPLINK_PSP_SDK
+#include "gdb_signals.h"
+#else
 #include <signal.h>
+#endif
 #include <stdio.h>
 #include <debug.h>
 #include <exception.h>
@@ -50,6 +63,8 @@ static int putpacket(unsigned char *buffer)
 	 */
 
 	do {
+		if(g_stopping)
+			return 0;
 		i = 0;
 		outputbuffer[i++] = '$';
 		checksum = 0;
@@ -68,16 +83,24 @@ static int putpacket(unsigned char *buffer)
 		outputbuffer[i++] = hexchars[checksum & 0xf];
 
 		DEBUG_PRINTF("Writing %.*s\n", i, outputbuffer);
-		writeDebugData(outputbuffer, i);
+		if(writeDebugData(outputbuffer, i) != i)
+            return 0;
 
 		DEBUG_PRINTF("calculated checksum = %02X\n", checksum);
 
-		if(getDebugChar(&ch) <= 0)
-		{
-			return 0;
-		}
-	}
-	while ((ch & 0x7f) != '+');
+		/* A missing ACK must not leave the stub waiting forever. Raw
+         * Ctrl-C retries are out-of-band and are not negative ACKs. */
+        do {
+            if(getDebugCharTimeout(&ch, 1000000) < 1)
+            {
+                ch = '-';
+                break;
+            }
+            if(g_stopping)
+                return 0;
+        } while(ch == 3);
+    }
+    while ((ch & 0x7f) != '+');
 
 	return 1;
 }
@@ -148,7 +171,10 @@ static int getpacket(char *buffer)
 		}
 
 		if (count >= MAX_BUF)
+		{
+			xmitcsum = checksum ^ 0xff;
 			continue;
+		}
 
 		buffer[count] = 0;
 
@@ -173,7 +199,7 @@ static int getpacket(char *buffer)
 				 * if a sequence char is present,
 				 * reply the sequence ID
 				 */
-				if (buffer[2] == ':') {
+				if (count >= 3 && buffer[2] == ':') {
 					putDebugChar(buffer[0]);
 					putDebugChar(buffer[1]);
 
@@ -183,13 +209,14 @@ static int getpacket(char *buffer)
 					count = strlen(buffer);
 					for (i=3; i <= count; i++)
 						buffer[i-3] = buffer[i];
+					count -= 3;
 				}
 			}
 		}
 	}
 	while (checksum != xmitcsum);
 
-	return 1;
+	return count + 1;
 }
 
 static struct hard_trap_info {
@@ -239,6 +266,33 @@ static char *mem2hex(unsigned char *mem, char *buf, int count)
 	return buf;
 }
 
+/* Validate the whole payload before writing a single byte. Binary packets
+ * can contain NUL, so their boundary comes from getpacket, never strlen. */
+static int validData(const char *buf, const char *end, unsigned int count, int binary)
+{
+    while(count--)
+    {
+        if(buf >= end)
+            return 0;
+        if(binary)
+        {
+            if((unsigned char)*buf++ == 0x7d)
+            {
+                if(buf >= end)
+                    return 0;
+                ++buf;
+            }
+        }
+        else
+        {
+            if(end - buf < 2 || hex(buf[0]) < 0 || hex(buf[1]) < 0)
+                return 0;
+            buf += 2;
+        }
+    }
+    return buf == end;
+}
+
 static char *hex2mem(char *buf, char *mem, int count, int binary)
 {
 	int i;
@@ -274,6 +328,8 @@ static int hexToInt(char **ptr, unsigned int *intValue)
 		if (hexValue < 0)
 			break;
 
+		if(numChars == 8)
+			return 0;
 		*intValue = (*intValue << 4) | hexValue;
 		numChars ++;
 
@@ -467,7 +523,7 @@ void handle_bp(char *str, int set)
 					}
 					else
 					{
-						strcpy(output, "EO3");
+						strcpy(output, "E03");
 					}
 				}
 				break; 
@@ -525,6 +581,7 @@ int GdbHandleException (struct PsplinkContext *ctx)
 	unsigned int length;
 	char *ptr;
 	int bflag = 0;
+	int packet_length;
 	SceUID thid = 0;
 
 	DEBUG_PRINTF("In GDB Handle Exception\n");
@@ -553,9 +610,11 @@ int GdbHandleException (struct PsplinkContext *ctx)
 
 	while(1)
 	{
-		if(!getpacket(input))
+		packet_length = getpacket(input) - 1;
+		if(packet_length < 0)
 		{
 			ret = 0;
+			g_context.terminate = 1;
 			ctx->cont = PSP_EXCEPTION_EXIT;
 			goto restart;
 		}
@@ -645,7 +704,12 @@ int GdbHandleException (struct PsplinkContext *ctx)
 			break;
 
 		case 'G':
-			if(thid && (thid == ctx->thid))
+			if(!validData(input + 1, input + packet_length, (32 + 6 + 32 + 2 + 2 + 16) * sizeof(u32), 0))
+			{
+				strcpy(output, "E01");
+				break;
+			}
+			if(!thid || thid == ctx->thid)
 			{
 				ptr = &input[1];
 				hex2mem(ptr, (char *)&ctx->regs.r[0], 32*sizeof(unsigned int), 0);
@@ -674,6 +738,11 @@ int GdbHandleException (struct PsplinkContext *ctx)
 			if (hexToInt(&ptr, &addr)
 				&& *ptr++ == ','
 				&& hexToInt(&ptr, &length)) {
+				if(length > (sizeof(output) - 1) / 2 || addr + length < addr)
+				{
+					strcpy(output, "E01");
+					break;
+				}
 				if (mem2hex((unsigned char *)addr, output, length))
 					break;
 				strcpy (output, "E03");
@@ -698,6 +767,11 @@ int GdbHandleException (struct PsplinkContext *ctx)
 				&& *ptr++ == ','
 				&& hexToInt(&ptr, &length)
 				&& *ptr++ == ':') {
+				if(addr + length < addr || !validData(ptr, input + packet_length, length, bflag))
+				{
+					strcpy(output, "E02");
+					break;
+				}
 				if (hex2mem(ptr, (char *)addr, length, bflag))
 					strcpy(output, "OK");
 				else
@@ -729,7 +803,7 @@ int GdbHandleException (struct PsplinkContext *ctx)
 					  }
 					  else
 					  {
-						  strcpy(output, "EO3");
+						  strcpy(output, "E03");
 					  }
 				  }
 				  break;

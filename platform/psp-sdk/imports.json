@@ -1,0 +1,5662 @@
+{
+  "sceAtracGetAtracID": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x780F88D1",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracReleaseAtracID": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x61EB33F5",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracSetData": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x0E2A73AB",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracSetHalfwayBuffer": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x3F6E26B5",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracSetDataAndGetID": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x7A20E7AF",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracSetHalfwayBufferAndGetID": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x0FAE370E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracDecodeData": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x6A8C3CD5",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracGetRemainFrame": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x9AE849A7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracGetStreamDataInfo": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x5D268707",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracAddStreamData": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x7DB31251",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracGetSecondBufferInfo": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x83E85EA0",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracSetSecondBuffer": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x83BF7AFD",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracGetNextDecodePosition": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0xE23E3A35",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracGetSoundSample": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0xA2BBA8BE",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracGetChannel": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x31668BAA",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracGetMaxSample": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0xD6A5F2F7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracGetNextSample": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x36FAABFB",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracGetBitrate": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0xA554A158",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracGetLoopStatus": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0xFAA4F89B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracSetLoopNum": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x868120B5",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracGetBufferInfoForReseting": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0xCA3CA3D2",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracResetPlayPosition": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0x644E5607",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAtracGetInternalErrorInfo": [
+    {
+      "Library": "sceAtrac3plus",
+      "Nid": "0xE88F759B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAudioOutput": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0x8C1009B2",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceAudio_driver",
+      "Nid": "0x8C1009B2",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAudioOutputBlocking": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0x136CAF51",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceAudio_driver",
+      "Nid": "0x136CAF51",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAudioOutputPanned": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0xE2D56B2D",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceAudio_driver",
+      "Nid": "0xE2D56B2D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAudioOutputPannedBlocking": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0x13F592BC",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceAudio_driver",
+      "Nid": "0x13F592BC",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAudioChReserve": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0x5EC81C55",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceAudio_driver",
+      "Nid": "0x5EC81C55",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAudioChRelease": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0x6FC46853",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceAudio_driver",
+      "Nid": "0x6FC46853",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAudioGetChannelRestLen": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0xE9D97901",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceAudio_driver",
+      "Nid": "0xE9D97901",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAudioSetChannelDataLen": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0xCB2E439E",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceAudio_driver",
+      "Nid": "0xCB2E439E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAudioChangeChannelConfig": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0x95FD0C2D",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceAudio_driver",
+      "Nid": "0x95FD0C2D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAudioChangeChannelVolume": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0xB7E1D8E7",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceAudio_driver",
+      "Nid": "0xB7E1D8E7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceAudioGetChannelRestLength": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0xB011922F",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceAudioOutput2Reserve": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0x01562BA3",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceAudioOutput2OutputBlocking": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0x2D53F36E",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceAudioOutput2Release": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0x43196845",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceAudioOutput2ChangeLength": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0x63F2889C",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceAudioOutput2GetRestSample": [
+    {
+      "Library": "sceAudio",
+      "Nid": "0x647CEF33",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceCtrlSetSamplingCycle": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0x6A2774F3",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0x6A2774F3",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlGetSamplingCycle": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0x02BAAD91",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0x02BAAD91",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlSetSamplingMode": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0x1F4011E6",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0x1F4011E6",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlGetSamplingMode": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0xDA6B76A1",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0xDA6B76A1",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlPeekBufferPositive": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0x3A622550",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0x3A622550",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlPeekBufferNegative": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0xC152080A",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0xC152080A",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlReadBufferPositive": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0x1F803938",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0x1F803938",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlReadBufferNegative": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0x60B81F86",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0x60B81F86",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlPeekLatch": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0xB1D0E5CD",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0xB1D0E5CD",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlReadLatch": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0x0B588501",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0x0B588501",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlSetSuspendingExtraSamples": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0x348D99D4",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0x348D99D4",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlGetSuspendingExtraSamples": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0xAF5960F3",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0xAF5960F3",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlClearRapidFire": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0xA68FD260",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0xA68FD260",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlSetRapidFire": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0x6841BE1A",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0x6841BE1A",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlSetIdleCancelThreshold": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0xA7144800",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0xA7144800",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlGetIdleCancelThreshold": [
+    {
+      "Library": "sceCtrl",
+      "Nid": "0x687660FA",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0x687660FA",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlSetButtonIntercept": [
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0x7CA723DC",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlGetButtonIntercept": [
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0x5E77BC8A",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceCtrlSetSpecialButtonCallback": [
+    {
+      "Library": "sceCtrl_driver",
+      "Nid": "0x5C56C779",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplaySetMode": [
+    {
+      "Library": "sceDisplay",
+      "Nid": "0x0E20F177",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0x0E20F177",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplayGetMode": [
+    {
+      "Library": "sceDisplay",
+      "Nid": "0xDEA197D4",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0xDEA197D4",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplayGetFramePerSec": [
+    {
+      "Library": "sceDisplay",
+      "Nid": "0xDBA6C4C4",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0xDBA6C4C4",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplaySetFrameBuf": [
+    {
+      "Library": "sceDisplay",
+      "Nid": "0x289D82FE",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0x289D82FE",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplayGetFrameBuf": [
+    {
+      "Library": "sceDisplay",
+      "Nid": "0xEEDA2E54",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0xEEDA2E54",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplayIsForeground": [
+    {
+      "Library": "sceDisplay",
+      "Nid": "0xB4F378FA",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0xB4F378FA",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplayGetVcount": [
+    {
+      "Library": "sceDisplay",
+      "Nid": "0x9C6EAAD7",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0x9C6EAAD7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplayIsVblank": [
+    {
+      "Library": "sceDisplay",
+      "Nid": "0x4D4E10EC",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0x4D4E10EC",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplayWaitVblank": [
+    {
+      "Library": "sceDisplay",
+      "Nid": "0x36CDFADE",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0x36CDFADE",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplayWaitVblankCB": [
+    {
+      "Library": "sceDisplay",
+      "Nid": "0x8EB9EC49",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0x8EB9EC49",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplayWaitVblankStart": [
+    {
+      "Library": "sceDisplay",
+      "Nid": "0x984C27E7",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0x984C27E7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplayWaitVblankStartCB": [
+    {
+      "Library": "sceDisplay",
+      "Nid": "0x46F186C3",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0x46F186C3",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplay_driver_63E22A26": [
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0x63E22A26",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDisplay_driver_5B5AEFAD": [
+    {
+      "Library": "sceDisplay_driver",
+      "Nid": "0x5B5AEFAD",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceDmacMemcpy": [
+    {
+      "Library": "sceDmac",
+      "Nid": "0x617F3FE6",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceFontFlush": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x02D7F94B",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontFindOptimumFont": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x099EF33C",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontGetFontInfo": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x0DA7535E",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontGetNumFontList": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x27F6E642",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontCalcMemorySize": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x2F67356A",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontClose": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x3AEA8CB6",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontPointToPixelV": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x3C4B7E82",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontPointToPixelH": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x472694CD",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontSetResolution": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x48293280",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontGetFontInfoByIndexNumber": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x5333322D",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontDoneLib": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x574B6FBC",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontOpenUserFile": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x57FCB733",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontGetCharImageRect": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x5C3E4A9E",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontNewLib": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x67F17ED7",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontFindFont": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x681E61A7",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontPixelToPointH": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x74B21701",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontGetCharGlyphImage": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0x980F4895",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontOpen": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0xA834319D",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontOpenUserMemory": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0xBB8E7FE6",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontGetFontList": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0xBC75D85B",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontGetCharGlyphImage_Clip": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0xCA1E6945",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontGetCharInfo": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0xDCC80C2F",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontSetAltCharacterCode": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0xEE232411",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceFontPixelToPointV": [
+    {
+      "Library": "sceLibFont",
+      "Nid": "0xF8F0752E",
+      "Flags": "0x40010000"
+    }
+  ],
+  "sceGeEdramGetSize": [
+    {
+      "Library": "sceGe_driver",
+      "Nid": "0x1F6752AD",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceGe_user",
+      "Nid": "0x1F6752AD",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceGeEdramGetAddr": [
+    {
+      "Library": "sceGe_driver",
+      "Nid": "0xE47E40E4",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceGe_user",
+      "Nid": "0xE47E40E4",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceGeListEnQueue": [
+    {
+      "Library": "sceGe_driver",
+      "Nid": "0xAB49E76A",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceGe_user",
+      "Nid": "0xAB49E76A",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceGeListEnQueueHead": [
+    {
+      "Library": "sceGe_driver",
+      "Nid": "0x1C0D95A6",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceGe_user",
+      "Nid": "0x1C0D95A6",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceGeListDeQueue": [
+    {
+      "Library": "sceGe_driver",
+      "Nid": "0x5FB86AB0",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceGe_user",
+      "Nid": "0x5FB86AB0",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceGeListUpdateStallAddr": [
+    {
+      "Library": "sceGe_driver",
+      "Nid": "0xE0D68148",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceGe_user",
+      "Nid": "0xE0D68148",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceGeListSync": [
+    {
+      "Library": "sceGe_driver",
+      "Nid": "0x03444EB4",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceGe_user",
+      "Nid": "0x03444EB4",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceGeDrawSync": [
+    {
+      "Library": "sceGe_driver",
+      "Nid": "0xB287BD61",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceGe_user",
+      "Nid": "0xB287BD61",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceGeBreak": [
+    {
+      "Library": "sceGe_driver",
+      "Nid": "0xB448EC0D",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceGe_user",
+      "Nid": "0xB448EC0D",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceGeContinue": [
+    {
+      "Library": "sceGe_driver",
+      "Nid": "0x4C06E472",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceGe_user",
+      "Nid": "0x4C06E472",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceGeSetCallback": [
+    {
+      "Library": "sceGe_driver",
+      "Nid": "0xA4FC06A4",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceGe_user",
+      "Nid": "0xA4FC06A4",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceGeUnsetCallback": [
+    {
+      "Library": "sceGe_driver",
+      "Nid": "0x05DB22CE",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceGe_user",
+      "Nid": "0x05DB22CE",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceHprmEnd": [
+    {
+      "Library": "sceHprm_driver",
+      "Nid": "0x588845DA",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelRegisterDefaultExceptionHandler": [
+    {
+      "Library": "ExceptionManagerForKernel",
+      "Nid": "0x565C0B0E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelIsIntrContext": [
+    {
+      "Library": "InterruptManagerForKernel",
+      "Nid": "0xFE28C6D9",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelReleaseIntrHandler": [
+    {
+      "Library": "InterruptManagerForKernel",
+      "Nid": "0xF987B1F0",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelEnableIntr": [
+    {
+      "Library": "InterruptManagerForKernel",
+      "Nid": "0x4D6E7305",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelDisableIntr": [
+    {
+      "Library": "InterruptManagerForKernel",
+      "Nid": "0xD774BA45",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelReleaseSubIntrHandler": [
+    {
+      "Library": "InterruptManagerForKernel",
+      "Nid": "0xD61E6961",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "InterruptManager",
+      "Nid": "0xD61E6961",
+      "Flags": "0x40080000"
+    }
+  ],
+  "sceKernelEnableSubIntr": [
+    {
+      "Library": "InterruptManagerForKernel",
+      "Nid": "0xFB8E22EC",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "InterruptManager",
+      "Nid": "0xFB8E22EC",
+      "Flags": "0x40080000"
+    }
+  ],
+  "sceKernelDisableSubIntr": [
+    {
+      "Library": "InterruptManagerForKernel",
+      "Nid": "0x8A389411",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "InterruptManager",
+      "Nid": "0x8A389411",
+      "Flags": "0x40080000"
+    }
+  ],
+  "QueryIntrHandlerInfo": [
+    {
+      "Library": "InterruptManagerForKernel",
+      "Nid": "0xD2E8363F",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "InterruptManager",
+      "Nid": "0xD2E8363F",
+      "Flags": "0x40080000"
+    }
+  ],
+  "sceIoPollAsync": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x3251EA56",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x3251EA56",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoWaitAsync": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xE23EEC33",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xE23EEC33",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoWaitAsyncCB": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x35DBD746",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x35DBD746",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoChangeAsyncPriority": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xB293727F",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xB293727F",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoSetAsyncCallback": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xA12A0514",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xA12A0514",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoClose": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x810C4BC3",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x810C4BC3",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoCloseAsync": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xFF5940B6",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xFF5940B6",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoOpen": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x109F50BC",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x109F50BC",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoOpenAsync": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x89AA9906",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x89AA9906",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoReopen": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x3C54E908",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceIoRead": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x6A638D83",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x6A638D83",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoReadAsync": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xA0B5A7C2",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xA0B5A7C2",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoWrite": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x42EC03AC",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x42EC03AC",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoWriteAsync": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x0FACAB19",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x0FACAB19",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoLseek": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x27EB27B8",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x27EB27B8",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoLseekAsync": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x71B19E77",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x71B19E77",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoLseek32": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x68963324",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x68963324",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoLseek32Async": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x1B385D8F",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x1B385D8F",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoIoctl": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x63632449",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x63632449",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoIoctlAsync": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xE95A012B",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xE95A012B",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoDopen": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xB29DDF9C",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xB29DDF9C",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoDread": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xE3EB004C",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xE3EB004C",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoDclose": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xEB092469",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xEB092469",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoRemove": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xF27A9C51",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xF27A9C51",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoMkdir": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x06A70004",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x06A70004",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoRmdir": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x1117C65F",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x1117C65F",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoChdir": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x55F4717D",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x55F4717D",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoSync": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xAB96437F",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xAB96437F",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoGetstat": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xACE946E8",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xACE946E8",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoChstat": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xB8A740F4",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xB8A740F4",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoRename": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x779103A0",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x779103A0",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoDevctl": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x54F5FB11",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x54F5FB11",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoGetDevType": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x08BD7374",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x08BD7374",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoAssign": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xB2A628C1",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xB2A628C1",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoUnassign": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x6D08A871",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0x6D08A871",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoGetThreadCwd": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x411106BA",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceIoCancel": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xE8BC6571",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "IoFileMgrForUser",
+      "Nid": "0xE8BC6571",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceIoAddDrv": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0x8E982A74",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceIoDelDrv": [
+    {
+      "Library": "IoFileMgrForKernel",
+      "Nid": "0xC7F35804",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelRegisterDebugPutchar": [
+    {
+      "Library": "KDebugForKernel",
+      "Nid": "0xE146606D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "Kprintf": [
+    {
+      "Library": "KDebugForKernel",
+      "Nid": "0x84F370BC",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelRemoveByDebugSection": [
+    {
+      "Library": "KDebugForKernel",
+      "Nid": "0xD636B827",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelFindModuleByName": [
+    {
+      "Library": "LoadCoreForKernel",
+      "Nid": "0xCF8A41B1",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelFindModuleByAddress": [
+    {
+      "Library": "LoadCoreForKernel",
+      "Nid": "0xFB8AE27D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelFindModuleByUID": [
+    {
+      "Library": "LoadCoreForKernel",
+      "Nid": "0xCCE4A157",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelLoadExec": [
+    {
+      "Library": "LoadExecForKernel",
+      "Nid": "0xBD2F1094",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "LoadExecForUser",
+      "Nid": "0xBD2F1094",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelExitGameWithStatus": [
+    {
+      "Library": "LoadExecForKernel",
+      "Nid": "0x2AC9954B",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "LoadExecForUser",
+      "Nid": "0x2AC9954B",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelExitGame": [
+    {
+      "Library": "LoadExecForKernel",
+      "Nid": "0x05572A5F",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "LoadExecForUser",
+      "Nid": "0x05572A5F",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelLoadExecVSHMs2": [
+    {
+      "Library": "LoadExecForKernel",
+      "Nid": "0x28D0D249",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelExitVSHVSH": [
+    {
+      "Library": "LoadExecForKernel",
+      "Nid": "0xA3D5E142",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelRegisterExitCallback": [
+    {
+      "Library": "LoadExecForKernel",
+      "Nid": "0x4AC57943",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "LoadExecForUser",
+      "Nid": "0x4AC57943",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelLoadModuleByID": [
+    {
+      "Library": "ModuleMgrForKernel",
+      "Nid": "0xB7F46618",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ModuleMgrForUser",
+      "Nid": "0xB7F46618",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelLoadModule": [
+    {
+      "Library": "ModuleMgrForKernel",
+      "Nid": "0x977DE386",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ModuleMgrForUser",
+      "Nid": "0x977DE386",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelStartModule": [
+    {
+      "Library": "ModuleMgrForKernel",
+      "Nid": "0x50F0C1EC",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ModuleMgrForUser",
+      "Nid": "0x50F0C1EC",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelStopModule": [
+    {
+      "Library": "ModuleMgrForKernel",
+      "Nid": "0xD1FF982A",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ModuleMgrForUser",
+      "Nid": "0xD1FF982A",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelUnloadModule": [
+    {
+      "Library": "ModuleMgrForKernel",
+      "Nid": "0x2E0911AA",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ModuleMgrForUser",
+      "Nid": "0x2E0911AA",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelSelfStopUnloadModule": [
+    {
+      "Library": "ModuleMgrForKernel",
+      "Nid": "0xD675EBB8",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ModuleMgrForUser",
+      "Nid": "0xD675EBB8",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelQueryModuleInfo": [
+    {
+      "Library": "ModuleMgrForKernel",
+      "Nid": "0x748CBED9",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ModuleMgrForUser",
+      "Nid": "0x748CBED9",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelGetModuleIdList": [
+    {
+      "Library": "ModuleMgrForKernel",
+      "Nid": "0x644395E2",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ModuleMgrForUser",
+      "Nid": "0x644395E2",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceImposeGetLanguageMode": [
+    {
+      "Library": "sceImpose_driver",
+      "Nid": "0x24FD7BCF",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceImpose",
+      "Nid": "0x24FD7BCF",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceImposeSetLanguageMode": [
+    {
+      "Library": "sceImpose_driver",
+      "Nid": "0x36AA6E91",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceImpose",
+      "Nid": "0x36AA6E91",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceImposeSetUMDPopup": [
+    {
+      "Library": "sceImpose_driver",
+      "Nid": "0x72189C48",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceImpose",
+      "Nid": "0x72189C48",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceImposeGetBatteryIconStatus": [
+    {
+      "Library": "sceImpose_driver",
+      "Nid": "0x8C943191",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceImposeGetBacklightOffTime": [
+    {
+      "Library": "sceImpose_driver",
+      "Nid": "0x8F6E3518",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceImpose",
+      "Nid": "0x8F6E3518",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceImposeSetBacklightOffTime": [
+    {
+      "Library": "sceImpose_driver",
+      "Nid": "0x967F6D4A",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceImpose",
+      "Nid": "0x967F6D4A",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceImposeGetUMDPopup": [
+    {
+      "Library": "sceImpose_driver",
+      "Nid": "0xE0887BC8",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceImpose",
+      "Nid": "0xE0887BC8",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceSysconCtrlHRPower": [
+    {
+      "Library": "sceSyscon_driver",
+      "Nid": "0x44439604",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceSysconGetPommelVersion": [
+    {
+      "Library": "sceSyscon_driver",
+      "Nid": "0xE7E87741",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceSysregUartIoEnable": [
+    {
+      "Library": "sceSysreg_driver",
+      "Nid": "0x7FD7A631",
+      "Flags": "0x00090000"
+    }
+  ],
+  "fdprintf": [
+    {
+      "Library": "StdioForKernel",
+      "Nid": "0x2CCF071A",
+      "Flags": "0x00090000"
+    }
+  ],
+  "printf": [
+    {
+      "Library": "StdioForKernel",
+      "Nid": "0xCAB439DF",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "scePaf",
+      "Nid": "0xCAB439DF",
+      "Flags": "0x00090000"
+    }
+  ],
+  "putchar": [
+    {
+      "Library": "StdioForKernel",
+      "Nid": "0xD768752A",
+      "Flags": "0x00090000"
+    }
+  ],
+  "puts": [
+    {
+      "Library": "StdioForKernel",
+      "Nid": "0xD97C8CB9",
+      "Flags": "0x00090000"
+    }
+  ],
+  "fdgetc": [
+    {
+      "Library": "StdioForKernel",
+      "Nid": "0xD2B2A2A7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "fdgets": [
+    {
+      "Library": "StdioForKernel",
+      "Nid": "0x11A5127A",
+      "Flags": "0x00090000"
+    }
+  ],
+  "gets": [
+    {
+      "Library": "StdioForKernel",
+      "Nid": "0xBFF7E760",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelStdin": [
+    {
+      "Library": "StdioForKernel",
+      "Nid": "0x172D316E",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "StdioForUser",
+      "Nid": "0x172D316E",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelStdoutReopen": [
+    {
+      "Library": "StdioForKernel",
+      "Nid": "0x98220F3E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelStderrReopen": [
+    {
+      "Library": "StdioForKernel",
+      "Nid": "0xFB5380C5",
+      "Flags": "0x00090000"
+    }
+  ],
+  "strcat": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x476FD94A",
+      "Flags": "0x00090000"
+    }
+  ],
+  "index": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0xD1CD40E5",
+      "Flags": "0x00090000"
+    }
+  ],
+  "strstr": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x0D188658",
+      "Flags": "0x00090000"
+    }
+  ],
+  "strtok": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x87F8D2DA",
+      "Flags": "0x00090000"
+    }
+  ],
+  "strtol": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x47DD934D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "strtoul": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x6A7900E1",
+      "Flags": "0x00090000"
+    }
+  ],
+  "strcmp": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0xC0AB8932",
+      "Flags": "0x00090000"
+    }
+  ],
+  "strcpy": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0xEC6F1CF2",
+      "Flags": "0x00090000"
+    }
+  ],
+  "strchr": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0xB1DC2AE8",
+      "Flags": "0x00090000"
+    }
+  ],
+  "strrchr": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x4C0E0274",
+      "Flags": "0x00090000"
+    }
+  ],
+  "strncmp": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x7AB35214",
+      "Flags": "0x00090000"
+    }
+  ],
+  "strncpy": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0xB49A7697",
+      "Flags": "0x00090000"
+    }
+  ],
+  "strlen": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x52DF196C",
+      "Flags": "0x00090000"
+    }
+  ],
+  "strncat": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0xD3D1A3B9",
+      "Flags": "0x00090000"
+    }
+  ],
+  "memcpy": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0xAB7592FF",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "scePaf",
+      "Nid": "0xAB7592FF",
+      "Flags": "0x00090000"
+    }
+  ],
+  "memset": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x10F3BB61",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "scePaf",
+      "Nid": "0x10F3BB61",
+      "Flags": "0x00090000"
+    }
+  ],
+  "memcmp": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x81D0D1F7",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "scePaf",
+      "Nid": "0x81D0D1F7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "memmove": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0xA48D2592",
+      "Flags": "0x00090000"
+    }
+  ],
+  "prnt": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x87C78FB6",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sprintf": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x7661E728",
+      "Flags": "0x00090000"
+    }
+  ],
+  "setjmp": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x909C228B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "longjmp": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x18FE80DB",
+      "Flags": "0x00090000"
+    }
+  ],
+  "wmemset": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0x1493EBD9",
+      "Flags": "0x00090000"
+    }
+  ],
+  "snprintf": [
+    {
+      "Library": "SysclibForKernel",
+      "Nid": "0xC2145E80",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelQueryMemoryPartitionInfo": [
+    {
+      "Library": "SysMemForKernel",
+      "Nid": "0x55A40B2C",
+      "Flags": "0x00010000"
+    }
+  ],
+  "sceKernelPartitionMaxFreeMemSize": [
+    {
+      "Library": "SysMemForKernel",
+      "Nid": "0xE6581468",
+      "Flags": "0x00010000"
+    }
+  ],
+  "sceKernelPartitionTotalFreeMemSize": [
+    {
+      "Library": "SysMemForKernel",
+      "Nid": "0x9697CD32",
+      "Flags": "0x00010000"
+    }
+  ],
+  "sceKernelAllocPartitionMemory": [
+    {
+      "Library": "SysMemForKernel",
+      "Nid": "0x237DBD4F",
+      "Flags": "0x00010000"
+    },
+    {
+      "Library": "SysMemUserForUser",
+      "Nid": "0x237DBD4F",
+      "Flags": "0x40080000"
+    }
+  ],
+  "sceKernelFreePartitionMemory": [
+    {
+      "Library": "SysMemForKernel",
+      "Nid": "0xB6D61D02",
+      "Flags": "0x00010000"
+    },
+    {
+      "Library": "SysMemUserForUser",
+      "Nid": "0xB6D61D02",
+      "Flags": "0x40080000"
+    }
+  ],
+  "sceKernelGetBlockHeadAddr": [
+    {
+      "Library": "SysMemForKernel",
+      "Nid": "0x9D9A5BA1",
+      "Flags": "0x00010000"
+    },
+    {
+      "Library": "SysMemUserForUser",
+      "Nid": "0x9D9A5BA1",
+      "Flags": "0x40080000"
+    }
+  ],
+  "sceKernelSetDdrMemoryProtection": [
+    {
+      "Library": "SysMemForKernel",
+      "Nid": "0xB2C7AA36",
+      "Flags": "0x00010000"
+    }
+  ],
+  "sceKernelGetUidmanCB": [
+    {
+      "Library": "SysMemForKernel",
+      "Nid": "0x536AD5E1",
+      "Flags": "0x00010000"
+    }
+  ],
+  "sceKernelSysMemDump": [
+    {
+      "Library": "SysMemForKernel",
+      "Nid": "0x26F96157",
+      "Flags": "0x00010000"
+    }
+  ],
+  "sceKernelSysMemDumpBlock": [
+    {
+      "Library": "SysMemForKernel",
+      "Nid": "0x6D6200DD",
+      "Flags": "0x00010000"
+    }
+  ],
+  "sceKernelSysMemDumpTail": [
+    {
+      "Library": "SysMemForKernel",
+      "Nid": "0x621037F5",
+      "Flags": "0x00010000"
+    }
+  ],
+  "sceKernelDevkitVersion": [
+    {
+      "Library": "SysMemForKernel",
+      "Nid": "0x3FC9AE6A",
+      "Flags": "0x00010000"
+    },
+    {
+      "Library": "SysMemUserForUser",
+      "Nid": "0x3FC9AE6A",
+      "Flags": "0x40080000"
+    }
+  ],
+  "sceKernelMaxFreeMemSize": [
+    {
+      "Library": "SysMemForKernel",
+      "Nid": "0xA291F107",
+      "Flags": "0x00010000"
+    },
+    {
+      "Library": "SysMemUserForUser",
+      "Nid": "0xA291F107",
+      "Flags": "0x40080000"
+    }
+  ],
+  "sceKernelRegisterThreadEventHandler": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x0C106E53",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x0C106E53",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReleaseThreadEventHandler": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x72F3C145",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x72F3C145",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReferThreadEventHandlerStatus": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x369EEB6B",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x369EEB6B",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelCreateCallback": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xE81CAF8F",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xE81CAF8F",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDeleteCallback": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xEDBA5844",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xEDBA5844",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelNotifyCallback": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xC11BA8C4",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xC11BA8C4",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelCancelCallback": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xBA4051D6",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xBA4051D6",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelGetCallbackCount": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x2A3D44FF",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x2A3D44FF",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelCheckCallback": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x349D6D6C",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x349D6D6C",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReferCallbackStatus": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x730ED8BC",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x730ED8BC",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelSleepThread": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x9ACE131E",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x9ACE131E",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelSleepThreadCB": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x82826F70",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x82826F70",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelWakeupThread": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xD59EAD2F",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xD59EAD2F",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelSuspendThread": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x9944F31F",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x9944F31F",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelResumeThread": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x75156E8F",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x75156E8F",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelSuspendAllUserThreads": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x8FD9F70C",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelWaitThreadEnd": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x278C0DF5",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x278C0DF5",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelWaitThreadEndCB": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x840E8133",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x840E8133",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDelayThread": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xCEADEB47",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xCEADEB47",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDelayThreadCB": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x68DA9E36",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x68DA9E36",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelCreateSema": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xD6DA4BA1",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xD6DA4BA1",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDeleteSema": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x28B6489C",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x28B6489C",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelSignalSema": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x3F53E640",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x3F53E640",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelWaitSema": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x4E3A1105",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x4E3A1105",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelWaitSemaCB": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x6D212BAC",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x6D212BAC",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelPollSema": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x58B1F937",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x58B1F937",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelCancelSema": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x8FFDF9A2",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x8FFDF9A2",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReferSemaStatus": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xBC6FEBC5",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xBC6FEBC5",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelCreateEventFlag": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x55C20A00",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x55C20A00",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDeleteEventFlag": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xEF9E4C70",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xEF9E4C70",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelSetEventFlag": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x1FB15A32",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x1FB15A32",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelClearEventFlag": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x812346E4",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x812346E4",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelWaitEventFlag": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x402FCF22",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x402FCF22",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelWaitEventFlagCB": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x328C546A",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x328C546A",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelPollEventFlag": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x30FD48F0",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x30FD48F0",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelCancelEventFlag": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xCD203292",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xCD203292",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReferEventFlagStatus": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xA66B0120",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xA66B0120",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelCreateMbx": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x8125221D",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x8125221D",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDeleteMbx": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x86255ADA",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x86255ADA",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelSendMbx": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xE9B3061E",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xE9B3061E",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReceiveMbx": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x18260574",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x18260574",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelCancelReceiveMbx": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x87D4DD36",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x87D4DD36",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReferMbxStatus": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xA8E8C846",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xA8E8C846",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDeleteMsgPipe": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xF0B7DA1C",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xF0B7DA1C",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReferMsgPipeStatus": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x33BE4024",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x33BE4024",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDeleteVpl": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x89B3D48C",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x89B3D48C",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReferVplStatus": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x39810265",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x39810265",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelCreateFpl": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xC07BB470",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xC07BB470",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDeleteFpl": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xED1410E0",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xED1410E0",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelAllocateFpl": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xD979E9BF",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xD979E9BF",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelAllocateFplCB": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xE7282CB6",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xE7282CB6",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelTryAllocateFpl": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x623AE665",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x623AE665",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelFreeFpl": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xF6414A71",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xF6414A71",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelCancelFpl": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xA8AA591F",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xA8AA591F",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReferFplStatus": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xD8199E4C",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xD8199E4C",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelGetSystemTimeWide": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x82BC5777",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x82BC5777",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelGetSystemTimeLow": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x369ED59D",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x369ED59D",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDeleteVTimer": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x328F9E52",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x328F9E52",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReferVTimerStatus": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x5F32BEAA",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x5F32BEAA",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelCreateThread": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x446D8DE6",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x446D8DE6",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDeleteThread": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x9FA03CD3",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x9FA03CD3",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelStartThread": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xF475845D",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xF475845D",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelExitThread": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xAA73C935",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0xAA73C935",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelExitDeleteThread": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x809CE29B",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x809CE29B",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelTerminateThread": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x616403BA",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x616403BA",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelTerminateDeleteThread": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x383F7BCC",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x383F7BCC",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelChangeThreadPriority": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x71BC9871",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x71BC9871",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelRotateThreadReadyQueue": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x912354A7",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x912354A7",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReleaseWaitThread": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x2C34E053",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x2C34E053",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelGetThreadId": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x293B45B8",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x293B45B8",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelGetThreadCurrentPriority": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x94AA61EE",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x94AA61EE",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelGetThreadExitStatus": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x3B183E26",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x3B183E26",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelGetSyscallRA": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0xDD55A192",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelGetThreadStackFreeSize": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x52089CA1",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x52089CA1",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReferThreadStatus": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x17C1684E",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x17C1684E",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelReferThreadDebugStatus": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x2D69D086",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelReferSystemStatus": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x627E6F3A",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x627E6F3A",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelGetThreadmanIdList": [
+    {
+      "Library": "ThreadManForKernel",
+      "Nid": "0x94416130",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "ThreadManForUser",
+      "Nid": "0x94416130",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelUtilsMd5Digest": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0xC8186A58",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0xC8186A58",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelUtilsMd5BlockInit": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0x9E5C5086",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0x9E5C5086",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelUtilsMd5BlockUpdate": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0x61E1E525",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0x61E1E525",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelUtilsMd5BlockResult": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0xB8D24E78",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0xB8D24E78",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelUtilsSha1Digest": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0x840259F1",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0x840259F1",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelUtilsSha1BlockInit": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0xF8FCD5BA",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0xF8FCD5BA",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelUtilsSha1BlockUpdate": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0x346F6DA8",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0x346F6DA8",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelUtilsSha1BlockResult": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0x585F1C09",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0x585F1C09",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelUtilsMt19937Init": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0xE860E75E",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0xE860E75E",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelUtilsMt19937UInt": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0x06FB8A63",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0x06FB8A63",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDcacheWritebackAll": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0x79D1C3FA",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0x79D1C3FA",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDcacheWritebackInvalidateAll": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0xB435DEC5",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0xB435DEC5",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDcacheInvalidateAll": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0x864A9D72",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelDcacheWritebackRange": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0x3EE30821",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0x3EE30821",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDcacheWritebackInvalidateRange": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0x34B9FA9E",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0x34B9FA9E",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelDcacheInvalidateRange": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0xBFA98062",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0xBFA98062",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelIcacheInvalidateAll": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0x920F104A",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0x920F104A",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelIcacheInvalidateRange": [
+    {
+      "Library": "UtilsForKernel",
+      "Nid": "0xC2DF770E",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "UtilsForUser",
+      "Nid": "0xC2DF770E",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceMpegQueryStreamOffset": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x21FF80E4",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegQueryStreamSize": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x611E9E11",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegInit": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x682A619B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegFinish": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x874624D6",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegQueryMemSize": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0xC132E22F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegCreate": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0xD8C5F121",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegDelete": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x606A4649",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegRegistStream": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x42560F23",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegUnRegistStream": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x591A4AA2",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegMallocAvcEsBuf": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0xA780CF7E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegFreeAvcEsBuf": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0xCEB870B1",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegQueryAtracEsSize": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0xF8DCB679",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegQueryPcmEsSize": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0xC02CF6B5",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegInitAu": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x167AFD9E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegChangeGetAuMode": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x9DCFB7EA",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegGetAvcAu": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0xFE246728",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegGetPcmAu": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x8C1E027D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegGetAtracAu": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0xE1CE83A7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegFlushStream": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x500F0429",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegFlushAllStream": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x707B7629",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegAvcDecode": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x0E3C2E9D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegAvcDecodeDetail": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x0F6C18D7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegAvcDecodeMode": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0xA11C7026",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegAvcDecodeStop": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x740FCCD1",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegAtracDecode": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x800C44DF",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegRingbufferQueryMemSize": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0xD7A29F46",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegRingbufferConstruct": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x37295ED8",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegRingbufferDestruct": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0x13407F13",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegRingbufferPut": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0xB240A59E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceMpegRingbufferAvailableSize": [
+    {
+      "Library": "sceMpeg",
+      "Nid": "0xB5F6DC87",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpGetContentLength": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x0282A3BD",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetResolveRetry": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x03D9526F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetCookieSendCallback": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x06488A1C",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpEnableRedirect": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x0809C831",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpDisableCookie": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x0B12ABFB",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpEnableCookie": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x0DAFA58F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpDeleteHeader": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x15540184",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpDisableRedirect": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x1A0EBB69",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpFlushCache": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x1CEDB9D4",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetRecvTimeOut": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x1F0FC3E3",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpGetNetworkPspError": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x2255551E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetAuthInfoCallback": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x267618F4",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpFlushAuthList": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x2C3C82CF",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetCookieRecvCallback": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x3A67F306",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpAddExtraHeader": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x3EABA285",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpCreateRequest": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x47347B50",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetResolveTimeOut": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x47940436",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpGetStatusCode": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x4CC7D78F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpDeleteConnection": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x5152773B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpIsRequestInCache": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x54E7DF75",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpEnableCache": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x59E6D16F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSaveSystemCookie": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x76D1363B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpAddCookie": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x7774BF4C",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpEnableKeepAlive": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x78A0D3EC",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpEndCache": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x78B54C09",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpsLoadDefaultCert": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x87797BDD",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetConnectTimeOut": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x8ACD1F73",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpCreateConnection": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x8EEFD953",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetRecvBlockSize": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x9668864C",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpGetCookie": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x96F16D3E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetSendTimeOut": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x9988172D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSendRequestInCacheFirstMode": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x9AFC98B2",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpCreateTemplate": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x9B1F1F36",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpEnableAuth": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0x9FC5F10D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetRedirectCallback": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xA4496DE5",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpDeleteRequest": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xA5512E01",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpInitCache": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xA6800C34",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpInit": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xAB1ABE07",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpDisableAuth": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xAE948FEE",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetCacheContentLengthMaxSize": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xB0C34B1D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpCreateRequestWithURL": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xB509B09E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSendRequest": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xBB70706F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpAbortRequest": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xC10B6BD9",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpDisableKeepAlive": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xC7EF2559",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetResHeaderMaxSize": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xC98CBBA7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpDisableCache": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xCCBD167A",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpCreateConnectionWithURL": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xCDF8ECB9",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpGetNetworkErrno": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xD081EC8F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpEnd": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xD1C8945E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpGetProxy": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xD70D4847",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpGetAllHeader": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xDB266CCF",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpsInit": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xE4D21302",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpReadData": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xEDEEB999",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetProxy": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xF0F46C62",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpLoadSystemCookie": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xF1657B22",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpSetMallocFunction": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xF49934F6",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpsEnd": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xF9D8EB63",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceHttpDeleteTemplate": [
+    {
+      "Library": "sceHttp",
+      "Nid": "0xFCF8C055",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInit": [
+    {
+      "Library": "sceNet",
+      "Nid": "0x39AF39A6",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetTerm": [
+    {
+      "Library": "sceNet",
+      "Nid": "0x281928A9",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetFreeThreadinfo": [
+    {
+      "Library": "sceNet",
+      "Nid": "0x50647530",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetThreadAbort": [
+    {
+      "Library": "sceNet",
+      "Nid": "0xAD6844C6",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetEtherNtostr": [
+    {
+      "Library": "sceNet",
+      "Nid": "0x89360950",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetEtherStrton": [
+    {
+      "Library": "sceNet",
+      "Nid": "0xD27961C9",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetGetLocalEtherAddr": [
+    {
+      "Library": "sceNet",
+      "Nid": "0x0BF0A3AE",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetGetMallocStat": [
+    {
+      "Library": "sceNet",
+      "Nid": "0xCC393E48",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocInit": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0xE1D621D7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocTerm": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0xA62C6F57",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocPollSocket": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0x7A662D6B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocSetSocketAlert": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0x73BFD52D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocGetSocketAlert": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0x4D2CE199",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocPdpCreate": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0x6F92741B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocPdpSend": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0xABED3790",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocPdpRecv": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0xDFE53E03",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocPdpDelete": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0x7F27BB5E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocGetPdpStat": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0xC7C1FC57",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocPtpOpen": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0x877F6D66",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocPtpConnect": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0xFC6FC07B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocPtpListen": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0xE08BDAC1",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocPtpAccept": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0x9DF81198",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocPtpSend": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0x4DA4C788",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocPtpRecv": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0x8BEA2B3E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocPtpFlush": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0x9AC2EEAC",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocPtpClose": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0x157E6225",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocGetPtpStat": [
+    {
+      "Library": "sceNetAdhoc",
+      "Nid": "0xB9685118",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlInit": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0xE26F226E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlTerm": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x9D689E13",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlConnect": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x0AD043ED",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlCreate": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0xEC0635C1",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlJoin": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x5E7F79C9",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlScan": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x08FFF7A0",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlDisconnect": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x34401D65",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlAddHandler": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x20B317A0",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlDelHandler": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x6402490B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlGetState": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x75ECD386",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlGetAdhocId": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x362CBE8F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlGetPeerList": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0xE162CB14",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlGetAddrByName": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x99560ABE",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlGetNameByAddr": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x8916C003",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlGetParameter": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0xDED9D28E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlGetScanInfo": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x81AEE1BE",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlCreateEnterGameMode": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0xA5C055CE",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlJoinEnterGameMode": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x1FF89745",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlExitGameMode": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0xCF8E084D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlGetGameModeInfo": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x5A014CE0",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocctlGetPeerInfo": [
+    {
+      "Library": "sceNetAdhocctl",
+      "Nid": "0x8DB83FDC",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingInit": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0x2A2A1E07",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingTerm": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0x7945ECDA",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingCreate": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0xCA5EDA6F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingStart": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0x93EF3843",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingStop": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0x32B156B3",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingDelete": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0xF16EAF4F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingSelectTarget": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0x5E3D4B79",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingCancelTarget": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0xEA3C6108",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingSetHelloOpt": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0xB58E61B7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingGetHelloOpt": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0xB5D96C2A",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingGetMembers": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0xC58BCD9E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingGetPoolMaxAlloc": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0x40F8F435",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingCancelTargetWithOpt": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0x8F58BEDF",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingGetPoolStat": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0x9C5CFB7D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingSendData": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0xF79472D7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetAdhocMatchingAbortSendData": [
+    {
+      "Library": "sceNetAdhocMatching",
+      "Nid": "0xEC19337D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetApctlInit": [
+    {
+      "Library": "sceNetApctl",
+      "Nid": "0xE2F91F9B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetApctlTerm": [
+    {
+      "Library": "sceNetApctl",
+      "Nid": "0xB3EDD0EC",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetApctlGetInfo": [
+    {
+      "Library": "sceNetApctl",
+      "Nid": "0x2BEFDF23",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetApctlAddHandler": [
+    {
+      "Library": "sceNetApctl",
+      "Nid": "0x8ABADD51",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetApctlDelHandler": [
+    {
+      "Library": "sceNetApctl",
+      "Nid": "0x5963991B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetApctlConnect": [
+    {
+      "Library": "sceNetApctl",
+      "Nid": "0xCFB957C6",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetApctlDisconnect": [
+    {
+      "Library": "sceNetApctl",
+      "Nid": "0x24FE91A1",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetApctlGetState": [
+    {
+      "Library": "sceNetApctl",
+      "Nid": "0x5DEAC81B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetInit": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0x17943399",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetTerm": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0xA9ED66B9",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetClose": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0x8D7284EA",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetCloseWithRST": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0x805502DD",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetConnect": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0x410B34AA",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetRecv": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0xCDA85C99",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetSend": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0x7AA671BC",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetSetsockopt": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0x2FE71FE7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetSocket": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0x8B7B220F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetSocketAbort": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0x80A21ABD",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetGetErrno": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0xFBABE411",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetGetTcpcbstat": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0xB3888AD4",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetGetUdpcbstat": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0x39B0C7D3",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetInetAddr": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0xB75D5B0A",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetInetAton": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0x1BDF5D13",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetInetNtop": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0xD0792666",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetInetInetPton": [
+    {
+      "Library": "sceNetInet",
+      "Nid": "0xE30B8C19",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetResolverInit": [
+    {
+      "Library": "sceNetResolver",
+      "Nid": "0xF3370E61",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetResolverTerm": [
+    {
+      "Library": "sceNetResolver",
+      "Nid": "0x6138194A",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetResolverCreate": [
+    {
+      "Library": "sceNetResolver",
+      "Nid": "0x244172AF",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetResolverDelete": [
+    {
+      "Library": "sceNetResolver",
+      "Nid": "0x94523E09",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetResolverStartNtoA": [
+    {
+      "Library": "sceNetResolver",
+      "Nid": "0x224C5F44",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetResolverStartAtoN": [
+    {
+      "Library": "sceNetResolver",
+      "Nid": "0x629E2FB7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceNetResolverStop": [
+    {
+      "Library": "sceNetResolver",
+      "Nid": "0x808F6063",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceSslEnd": [
+    {
+      "Library": "sceSsl",
+      "Nid": "0x191CDEFF",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceSslInit": [
+    {
+      "Library": "sceSsl",
+      "Nid": "0x957ECBE2",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceOpenPSIDGetOpenPSID": [
+    {
+      "Library": "sceOpenPSID",
+      "Nid": "0xC69BEBCE",
+      "Flags": "0x40090000"
+    }
+  ],
+  "scePowerTick": [
+    {
+      "Library": "scePower",
+      "Nid": "0xEFD3C963",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "scePower_driver",
+      "Nid": "0xEFD3C963",
+      "Flags": "0x00090000"
+    }
+  ],
+  "scePowerIsPowerOnline": [
+    {
+      "Library": "scePower",
+      "Nid": "0x87440F5E",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "scePower_driver",
+      "Nid": "0x87440F5E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "scePowerIsBatteryExist": [
+    {
+      "Library": "scePower",
+      "Nid": "0x0AFD0D8B",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "scePower_driver",
+      "Nid": "0x0AFD0D8B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "scePowerIsBatteryCharging": [
+    {
+      "Library": "scePower",
+      "Nid": "0x1E490401",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "scePower_driver",
+      "Nid": "0x1E490401",
+      "Flags": "0x00090000"
+    }
+  ],
+  "scePowerIsLowBattery": [
+    {
+      "Library": "scePower",
+      "Nid": "0xD3075926",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "scePower_driver",
+      "Nid": "0xD3075926",
+      "Flags": "0x00090000"
+    }
+  ],
+  "scePowerGetBatteryLifePercent": [
+    {
+      "Library": "scePower",
+      "Nid": "0x2085D15D",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "scePower_driver",
+      "Nid": "0x2085D15D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "scePowerGetBatteryLifeTime": [
+    {
+      "Library": "scePower",
+      "Nid": "0x8EFB3FA2",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "scePower_driver",
+      "Nid": "0x8EFB3FA2",
+      "Flags": "0x00090000"
+    }
+  ],
+  "scePowerGetBatteryTemp": [
+    {
+      "Library": "scePower",
+      "Nid": "0x28E12023",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "scePower_driver",
+      "Nid": "0x28E12023",
+      "Flags": "0x00090000"
+    }
+  ],
+  "scePowerGetBatteryVolt": [
+    {
+      "Library": "scePower",
+      "Nid": "0x483CE86B",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "scePower_driver",
+      "Nid": "0x483CE86B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "scePowerRequestStandby": [
+    {
+      "Library": "scePower",
+      "Nid": "0x2B7C7CF4",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "scePower_driver",
+      "Nid": "0x2B7C7CF4",
+      "Flags": "0x00090000"
+    }
+  ],
+  "scePowerGetCpuClockFrequency": [
+    {
+      "Library": "scePower",
+      "Nid": "0xFEE03A2F",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "scePower_driver",
+      "Nid": "0xFEE03A2F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "scePowerGetBusClockFrequency": [
+    {
+      "Library": "scePower",
+      "Nid": "0x478FE6F5",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "scePower_driver",
+      "Nid": "0x478FE6F5",
+      "Flags": "0x00090000"
+    }
+  ],
+  "scePowerSetClockFrequency": [
+    {
+      "Library": "scePower",
+      "Nid": "0x737486F2",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "scePower_driver",
+      "Nid": "0x737486F2",
+      "Flags": "0x00090000"
+    }
+  ],
+  "scePowerVolatileMemLock": [
+    {
+      "Library": "scePower_driver",
+      "Nid": "0x23C31FFE",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceUmdCheckMedium": [
+    {
+      "Library": "sceUmd",
+      "Nid": "0x46EBB729",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceUmdUser",
+      "Nid": "0x46EBB729",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUmdWaitDriveStatCB": [
+    {
+      "Library": "sceUmd",
+      "Nid": "0x4A9E5E29",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceUmdUser",
+      "Nid": "0x4A9E5E29",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUmdWaitDriveStatWithTimer": [
+    {
+      "Library": "sceUmd",
+      "Nid": "0x56202973",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceUmdUser",
+      "Nid": "0x56202973",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUmdWaitDriveStat": [
+    {
+      "Library": "sceUmd",
+      "Nid": "0x8EF08FCE",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceUmdUser",
+      "Nid": "0x8EF08FCE",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUmdRegisterUMDCallBack": [
+    {
+      "Library": "sceUmd",
+      "Nid": "0xAEE7404D",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceUmdUser",
+      "Nid": "0xAEE7404D",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUmdUnRegisterUMDCallBack": [
+    {
+      "Library": "sceUmd",
+      "Nid": "0xBD2BDE07",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceUmdUser",
+      "Nid": "0xBD2BDE07",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUmdActivate": [
+    {
+      "Library": "sceUmd",
+      "Nid": "0xC6183D47",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceUmdUser",
+      "Nid": "0xC6183D47",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUmdDeactivate": [
+    {
+      "Library": "sceUmd",
+      "Nid": "0xE83742BA",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceUmdUser",
+      "Nid": "0xE83742BA",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUmdGetErrorStat": [
+    {
+      "Library": "sceUmdUser",
+      "Nid": "0x20628E6F",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUmdCancelWaitDriveStat": [
+    {
+      "Library": "sceUmdUser",
+      "Nid": "0x6AF9B50A",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUmdGetDriveStat": [
+    {
+      "Library": "sceUmdUser",
+      "Nid": "0x6B4A146C",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUsbStart": [
+    {
+      "Library": "sceUsb",
+      "Nid": "0xAE5DE6AF",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceUsb_driver",
+      "Nid": "0xAE5DE6AF",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceUsbStop": [
+    {
+      "Library": "sceUsb",
+      "Nid": "0xC2464FA0",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceUsb_driver",
+      "Nid": "0xC2464FA0",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceUsbGetState": [
+    {
+      "Library": "sceUsb",
+      "Nid": "0xC21645A4",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceUsbBus_driver",
+      "Nid": "0xC21645A4",
+      "Flags": "0x00090000"
+    },
+    {
+      "Library": "sceUsb_driver",
+      "Nid": "0xC21645A4",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceUsbGetDrvList": [
+    {
+      "Library": "sceUsb",
+      "Nid": "0x4E537366",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceUsb_driver",
+      "Nid": "0x4E537366",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceUsbGetDrvState": [
+    {
+      "Library": "sceUsb",
+      "Nid": "0x112CC951",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceUsb_driver",
+      "Nid": "0x112CC951",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceUsbActivate": [
+    {
+      "Library": "sceUsb",
+      "Nid": "0x586DB82C",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceUsb_driver",
+      "Nid": "0x586DB82C",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceUsbDeactivate": [
+    {
+      "Library": "sceUsb",
+      "Nid": "0xC572A9C8",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceUsb_driver",
+      "Nid": "0xC572A9C8",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceUsbWaitState": [
+    {
+      "Library": "sceUsb",
+      "Nid": "0x5BE0E002",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceUsb_driver",
+      "Nid": "0x5BE0E002",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceUsbWaitCancel": [
+    {
+      "Library": "sceUsb",
+      "Nid": "0x1C360735",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "sceUsb_driver",
+      "Nid": "0x1C360735",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceUsbbdRegister": [
+    {
+      "Library": "sceUsbBus_driver",
+      "Nid": "0xB1644BE7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceUsbbdUnregister": [
+    {
+      "Library": "sceUsbBus_driver",
+      "Nid": "0xC1E2A540",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceUsbbdReqSend": [
+    {
+      "Library": "sceUsbBus_driver",
+      "Nid": "0x23E51D8F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceUsbbdReqRecv": [
+    {
+      "Library": "sceUsbBus_driver",
+      "Nid": "0x913EC15D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceKernelGetModuleIdByAddress": [
+    {
+      "Library": "ModuleMgrForUser",
+      "Nid": "0xD8B73127",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceKernelPowerLock": [
+    {
+      "Library": "sceSuspendForUser",
+      "Nid": "0xEADB1BD7",
+      "Flags": "0x40080000"
+    }
+  ],
+  "sceKernelPowerUnlock": [
+    {
+      "Library": "sceSuspendForUser",
+      "Nid": "0x3AEE7261",
+      "Flags": "0x40080000"
+    }
+  ],
+  "sceKernelVolatileMemLock": [
+    {
+      "Library": "sceSuspendForUser",
+      "Nid": "0x3E0271D3",
+      "Flags": "0x40080000"
+    }
+  ],
+  "sceKernelVolatileMemUnlock": [
+    {
+      "Library": "sceSuspendForUser",
+      "Nid": "0xA569E425",
+      "Flags": "0x40080000"
+    }
+  ],
+  "sceUtilityNetconfInitStart": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x4DB1E739",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityNetconfShutdownStart": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0xF88155F6",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityNetconfUpdate": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x91E70E35",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityNetconfGetStatus": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x6332AA39",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilitySavedataInitStart": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x50C4CD57",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilitySavedataShutdownStart": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x9790B33C",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilitySavedataUpdate": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0xD4B95FFB",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilitySavedataGetStatus": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x8874DBE0",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityMsgDialogInitStart": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x2AD8E239",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityMsgDialogShutdownStart": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x67AF3428",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityMsgDialogUpdate": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x95FC253B",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityMsgDialogGetStatus": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x9A1C91D7",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityOskInitStart": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0xF6269B82",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityOskShutdownStart": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x3DFAEBA9",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityOskUpdate": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x4B85C861",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityOskGetStatus": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0xF3F76017",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityGetSystemParamInt": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0xA5DA2406",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityGetSystemParamString": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x34B78343",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityCheckNetParam": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x5EEE6548",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityGetNetParam": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x434D4B3A",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityLoadNetModule": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x1579a159",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityUnloadNetModule": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x64d50c56",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceUtilityMsgDialogAbort": [
+    {
+      "Library": "sceUtility",
+      "Nid": "0x4928BD96",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sinf": [
+    {
+      "Library": "scePaf",
+      "Nid": "0xE13B6DAE",
+      "Flags": "0x00090000"
+    }
+  ],
+  "cosf": [
+    {
+      "Library": "scePaf",
+      "Nid": "0xEB6D20A5",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sqrtf": [
+    {
+      "Library": "scePaf",
+      "Nid": "0x09F5941E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "malloc": [
+    {
+      "Library": "scePaf",
+      "Nid": "0x481C9ADA",
+      "Flags": "0x00090000"
+    }
+  ],
+  "free": [
+    {
+      "Library": "scePaf",
+      "Nid": "0xAD8AF84F",
+      "Flags": "0x00090000"
+    }
+  ],
+  "sceWlanGetSwitchState": [
+    {
+      "Library": "sceWlanDrv",
+      "Nid": "0xD7763699",
+      "Flags": "0x40090000"
+    }
+  ],
+  "sceWlanGetEtherAddr": [
+    {
+      "Library": "sceWlanDrv",
+      "Nid": "0x0C622081",
+      "Flags": "0x40090000"
+    }
+  ],
+  "psplinkPresent": [
+    {
+      "Library": "psplink",
+      "Nid": "0x670C6041",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x670C6041",
+      "Flags": "0x00090000"
+    }
+  ],
+  "psplinkExitShell": [
+    {
+      "Library": "psplink",
+      "Nid": "0xB03642D9",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "psplink_driver",
+      "Nid": "0xB03642D9",
+      "Flags": "0x00090000"
+    }
+  ],
+  "psplinkReferModule": [
+    {
+      "Library": "psplink",
+      "Nid": "0x8F31ACE7",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x8F31ACE7",
+      "Flags": "0x00090000"
+    }
+  ],
+  "psplinkReferModuleByName": [
+    {
+      "Library": "psplink",
+      "Nid": "0x754F9BB8",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x754F9BB8",
+      "Flags": "0x00090000"
+    }
+  ],
+  "psplinkReset": [
+    {
+      "Library": "psplink",
+      "Nid": "0x4A45386D",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x4A45386D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "apiHookByName": [
+    {
+      "Library": "psplink",
+      "Nid": "0xCBA8647D",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "psplink_driver",
+      "Nid": "0xCBA8647D",
+      "Flags": "0x00090000"
+    }
+  ],
+  "apiHookByNid": [
+    {
+      "Library": "psplink",
+      "Nid": "0x4ED59445",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x4ED59445",
+      "Flags": "0x00090000"
+    }
+  ],
+  "_apiHookHandle": [
+    {
+      "Library": "psplink",
+      "Nid": "0x3E371C7A",
+      "Flags": "0x40090000"
+    }
+  ],
+  "_apiHookReturn": [
+    {
+      "Library": "psplink",
+      "Nid": "0x4285B6A4",
+      "Flags": "0x40090000"
+    }
+  ],
+  "apiHookRegisterUserDispatch": [
+    {
+      "Library": "psplink",
+      "Nid": "0x0A72C44E",
+      "Flags": "0x40090000"
+    }
+  ],
+  "psplinkGetFullThreadContext": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x0D4438D3",
+      "Flags": "0x00090000"
+    }
+  ],
+  "psplinkReferThreadsByModule": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x2FF7228E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "debugRegisterEventHandler": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0xA79585AA",
+      "Flags": "0x00090000"
+    }
+  ],
+  "debugUnregisterEventHandler": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x4FD9B166",
+      "Flags": "0x00090000"
+    }
+  ],
+  "debugWaitDebugEvent": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0xDA0CE45E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "debugDeleteBP": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x0B7159E4",
+      "Flags": "0x00090000"
+    }
+  ],
+  "debugDisableBP": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x90440E35",
+      "Flags": "0x00090000"
+    }
+  ],
+  "debugEnableBP": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x4821391E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "debugFindBPByIndex": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x8BE7EA9B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "debugSetBP": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0xFCF4D9D3",
+      "Flags": "0x00090000"
+    }
+  ],
+  "debugBreakThread": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x45EAC8C0",
+      "Flags": "0x00090000"
+    }
+  ],
+  "usbAsyncRegister": [
+    {
+      "Library": "USBHostFS",
+      "Nid": "0x75246D41",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "USBHostFS_driver",
+      "Nid": "0x75246D41",
+      "Flags": "0x00090000"
+    }
+  ],
+  "usbAsyncUnregister": [
+    {
+      "Library": "USBHostFS",
+      "Nid": "0x587DDEDA",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "USBHostFS_driver",
+      "Nid": "0x587DDEDA",
+      "Flags": "0x00090000"
+    }
+  ],
+  "usbAsyncRead": [
+    {
+      "Library": "USBHostFS",
+      "Nid": "0xBA9F1145",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "USBHostFS_driver",
+      "Nid": "0xBA9F1145",
+      "Flags": "0x00090000"
+    }
+  ],
+  "usbAsyncReadWithTimeout": [
+    {
+      "Library": "USBHostFS",
+      "Nid": "0xE4C00162",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "USBHostFS_driver",
+      "Nid": "0xE4C00162",
+      "Flags": "0x00090000"
+    }
+  ],
+  "usbAsyncWrite": [
+    {
+      "Library": "USBHostFS",
+      "Nid": "0x5D1F19A0",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "USBHostFS_driver",
+      "Nid": "0x5D1F19A0",
+      "Flags": "0x00090000"
+    }
+  ],
+  "usbAsyncFlush": [
+    {
+      "Library": "USBHostFS",
+      "Nid": "0x89D91015",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "USBHostFS_driver",
+      "Nid": "0x89D91015",
+      "Flags": "0x00090000"
+    }
+  ],
+  "usbWaitForConnect": [
+    {
+      "Library": "USBHostFS",
+      "Nid": "0xFF18E862",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "USBHostFS_driver",
+      "Nid": "0xFF18E862",
+      "Flags": "0x00090000"
+    }
+  ],
+  "usbWriteBulkData": [
+    {
+      "Library": "USBHostFS",
+      "Nid": "0x4ABA9C2B",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "USBHostFS_driver",
+      "Nid": "0x4ABA9C2B",
+      "Flags": "0x00090000"
+    }
+  ],
+  "usbLockBus": [
+    {
+      "Library": "USBHostFS",
+      "Nid": "0x642EF71E",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "USBHostFS_driver",
+      "Nid": "0x642EF71E",
+      "Flags": "0x00090000"
+    }
+  ],
+  "usbUnlockBus": [
+    {
+      "Library": "USBHostFS",
+      "Nid": "0x439E6C6C",
+      "Flags": "0x40090000"
+    },
+    {
+      "Library": "USBHostFS_driver",
+      "Nid": "0x439E6C6C",
+      "Flags": "0x00090000"
+    }
+  ],
+  "ttySetUsbHandler": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x31f8afd5",
+      "Flags": "0x00090000"
+    }
+  ],
+  "shellExecute": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0x16cdce78",
+      "Flags": "0x00090000"
+    }
+  ],
+  "psplinkPrintPrompt": [
+    {
+      "Library": "psplink_driver",
+      "Nid": "0xe3010ea1",
+      "Flags": "0x00090000"
+    }
+  ]
+}

@@ -1,8 +1,11 @@
 #ifndef __EXCEPTION_H__
 #define __EXCEPTION_H__
 
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <psptypes.h>
-
+#endif
 /* Define maximum number of thread exception context */
 #define PSPLINK_MAX_CONTEXT 8
 

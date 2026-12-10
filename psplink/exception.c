@@ -8,10 +8,19 @@
  * Copyright (c) 2005 James F <tyranid@gmail.com>
  *
  */
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#include "../platform/fields.h"
+#else
 #include <pspkernel.h>
+#endif
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspdebug.h>
 #include <pspsdk.h>
 #include <pspexception.h>
+#endif
 #include <stdio.h>
 #include <string.h>
 #include "exception.h"
@@ -227,7 +236,7 @@ void exceptionPrint(struct PsplinkContext *ctx)
 			enable_kprintf(0);
 			if(!g_QueryModuleInfo(pMod->modid, &mod))
 			{
-				SHELL_PRINT("Mod Name  - %s\n", mod.name);
+				SHELL_PRINT("Mod Name  - %s\n", PSPLINK_MODULE_NAME(mod));
 			}
 			enable_kprintf(1);
 		}
@@ -461,7 +470,7 @@ struct PsplinkContext* psplinkTrap(struct PsplinkContext *ctx)
 
 	/* Disable interrupts now */
 	asm __volatile__ ( 
-			"mtic $0, $0\n"
+			".word 0x70000026\n"
 			"nop\n"
 			"nop\n"
 			);

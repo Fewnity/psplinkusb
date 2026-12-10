@@ -9,17 +9,25 @@
  * Copyright (c) 2005 Julian T <lovely@crm114.net>
  *
  */
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspsdk.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspusb.h>
 #include <pspusbstor.h>
 #include <pspumd.h>
 #include <psputilsforkernel.h>
 #include <pspsysmem_kernel.h>
+#endif
 #include <usbhostfs.h>
 #include "memoryUID.h"
 #include "psplink.h"

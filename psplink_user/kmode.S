@@ -1,3 +1,8 @@
+#ifdef PSPLINK_PSP_SDK
+#define PSPLINK_C_ARG_AREA 16
+#else
+#define PSPLINK_C_ARG_AREA 0
+#endif
 
 	.set noreorder
 	.set noat
@@ -18,8 +23,10 @@ _apiHookEntry:
 	sw		$t1, 24($sp)
 	sw		$v0, 28($sp)
 	move	$a0, $v0		# Copy api hook number into first arg
+	addiu $sp, $sp, -PSPLINK_C_ARG_AREA
 	jal		_apiHookHandle
-	addiu	$a1, $sp, 4		# Copy pointer to args into second arg
+	addiu $a1, $sp, (4+PSPLINK_C_ARG_AREA)		# Copy pointer to args into second arg
+	addiu $sp, $sp, PSPLINK_C_ARG_AREA
 
 	lw		$a0, 4($sp)  # Restore args
 	lw		$a1, 8($sp)
@@ -36,8 +43,10 @@ _apiHookEntry:
 	sw		$v1, 8($sp)
 	lw		$a0, 28($sp)	# Load hook address
 
+	addiu $sp, $sp, -PSPLINK_C_ARG_AREA
 	jal		_apiHookReturn  # Print return values
-	addiu	$a1, $sp, 4		# Copy pointer to return values into second arg
+	addiu $a1, $sp, (4+PSPLINK_C_ARG_AREA)		# Copy pointer to return values into second arg
+	addiu $sp, $sp, PSPLINK_C_ARG_AREA
 
 	lw		$v0, 4($sp)		# Restore return values
 	lw		$v1, 4($sp)

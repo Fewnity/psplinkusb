@@ -4,8 +4,17 @@ CC ?= cc
 HOST_CFLAGS = -Wall $(if $(filter 1,$(WERROR)),-Werror) -g -O1 -DPC_SIDE -D_FILE_OFFSET_BITS=64 -I../usbhostfs -I../usbhostfs_pc $(shell pkg-config --cflags libusb-1.0)
 HOST_LIBS = -lpthread $(shell pkg-config --libs libusb-1.0)
 
-.PHONY: test
-test:
+.PHONY: test test-gdb-interrupt test-thread-context
+test: test-gdb-interrupt test-thread-context
 	@bin=$$(mktemp /tmp/psplinkusb-hostfs-test.XXXXXX); \
 	trap 'rm -f "$$bin"' EXIT; \
 	$(CC) $(HOST_CFLAGS) -o "$$bin" hostfs_directory_test.c $(HOST_LIBS) && "$$bin"
+
+test-gdb-interrupt:
+	@bin=$$(mktemp /tmp/psplinkusb-gdb-test.XXXXXX); \
+	trap 'rm -f "$$bin"' EXIT; \
+	$(CC) -Wall -Wextra $(if $(filter 1,$(WERROR)),-Werror) -I../usbhostfs -o "$$bin" gdb_interrupt_test.c && "$$bin"
+test-thread-context:
+	@bin=$$(mktemp /tmp/psplinkusb-context-test.XXXXXX); \
+	trap 'rm -f "$$bin"' EXIT; \
+	$(CC) -Wall -Wextra $(if $(filter 1,$(WERROR)),-Werror) -o "$$bin" thread_context_test.c && "$$bin"

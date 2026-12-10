@@ -35,3 +35,9 @@ make all
  - (c) pspdev 2010-2020
 
 PSPLINK is licensed under the BSD license, see [LICENSE](LICENSE) file for details.
+# Native PSP-SDK build
+
+Windows Clang/LLD builds are available through
+[`scripts/Build-PspSdk.ps1`](scripts/Build-PspSdk.ps1). See the
+[native SDK build notes](platform/psp-sdk/README.md) for commands, dependencies
+and validation status.

@@ -8,6 +8,9 @@
  * Copyright (c) 2005 James F <tyranid@gmail.com>
  *
  */
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspsysmem_kernel.h>
@@ -16,6 +19,7 @@
 #include <psploadcore.h>
 #include <pspthreadman_kernel.h>
 #include <pspsdk.h>
+#endif
 #include <stdio.h>
 #include <string.h>
 #include "util.h"
@@ -23,6 +27,7 @@
 #include "libs.h"
 #include "memoryUID.h"
 #include "exception.h"
+#include "../platform/thread_context.h"
 
 int threadFindContext(SceUID uid)
 {
@@ -74,7 +79,12 @@ unsigned int thGetCurrentEPC(SceUID uid)
 		}
 		else
 		{
-			addr = info.thContext->EPC;
+			if(info.thContext) {
+                if((unsigned int)sceKernelDevkitVersion() >= 0x06060000u)
+                    addr = psplinkModernContextPc((const PsplinkModernThreadContext *)info.thContext);
+                else
+                    addr = info.thContext->EPC;
+            }
 		}
 	}
 	
@@ -97,16 +107,35 @@ int psplinkGetFullThreadContext(SceUID uid, struct PsplinkContext *ctx)
 	info.size = sizeof(info);
 
 	intc = pspSdkDisableInterrupts();
-	if(sceKernelReferThreadDebugStatus(uid, &info) == 0)
+	if(sceKernelReferThreadDebugStatus(uid, &info) == 0 && info.thContext)
 	{
 		memset(ctx, 0, sizeof(struct PsplinkContext));
 		ctx->thid = uid;
-		memcpy(&ctx->regs.r[1], info.thContext->gpr, 31 * sizeof(unsigned int));
-		memcpy(&ctx->regs.fpr[0], info.thContext->fpr, 32 * sizeof(float));
-		ctx->regs.hi = info.thContext->hi;
-		ctx->regs.lo = info.thContext->lo;
+		if((unsigned int)sceKernelDevkitVersion() >= 0x06060000u)
+        {
+            const PsplinkModernThreadContext *saved = (const PsplinkModernThreadContext *)info.thContext;
+            memcpy(ctx->regs.r, saved->gpr, sizeof(saved->gpr));
+            ctx->regs.r[0] = 0;
+            memcpy(ctx->regs.fpr, saved->fpr, sizeof(saved->fpr));
+            ctx->regs.hi = saved->hi;
+            ctx->regs.lo = saved->lo;
+            ctx->regs.fsr = saved->fsr;
+            ctx->regs.status = saved->status;
+            ctx->regs.epc = psplinkModernContextPc(saved);
+            ctx->regs.frame_ptr = saved->gpr[29];
+        }
+        else
+        {
+            memcpy(&ctx->regs.r[1], info.thContext->gpr, 31 * sizeof(unsigned int));
+            memcpy(ctx->regs.fpr, info.thContext->fpr, 32 * sizeof(float));
+            ctx->regs.hi = info.thContext->hi;
+            ctx->regs.lo = info.thContext->lo;
+            ctx->regs.epc = info.thContext->EPC;
+            ctx->regs.status = info.thContext->SR;
+            ctx->regs.frame_ptr = info.thContext->gpr[28];
+        }
 
-		if(info.retAddr)
+        if(info.retAddr && info.scContext)
 		{
 			ctx->regs.epc = info.scContext->epc;
 			ctx->regs.status = info.scContext->status;
@@ -114,12 +143,6 @@ int psplinkGetFullThreadContext(SceUID uid, struct PsplinkContext *ctx)
 			ctx->regs.r[29] = info.scContext->sp;
 			ctx->regs.r[31] = info.scContext->ra;
 			ctx->regs.r[27] = info.scContext->k1;
-		}
-		else
-		{
-			ctx->regs.epc = info.thContext->EPC;
-			ctx->regs.status = info.thContext->SR;
-			ctx->regs.frame_ptr = info.thContext->gpr[28];
 		}
 
 		ret = 1;

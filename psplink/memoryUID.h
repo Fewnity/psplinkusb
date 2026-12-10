@@ -11,8 +11,11 @@
 #ifndef __MEMORYUID_H__
 #define __MEMORYUID_H__
 
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspsysmem_kernel.h>
-
+#endif
 #define UIDLIST_START_1_0 0x8800d030
 #define UIDLIST_START_1_5 0x8800fc98
 

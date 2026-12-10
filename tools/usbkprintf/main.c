@@ -8,10 +8,15 @@
  * Copyright (c) 2006 James F <tyranid@gmail.com>
  *
  */
+#include "../../platform/callbacks.h"
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspkdebug.h>
 #include <pspsdk.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -64,6 +69,8 @@ static void PutCharDebug(unsigned short *data, unsigned int type)
 		sceKernelSetEventFlag(g_eventflag, KPRINTF_EVENT);
 	}
 }
+PSPLINK_DECLARE_CALLBACK(PutCharDebug);
+
 
 int main_thread(SceSize args, void *argp)
 {
@@ -85,7 +92,7 @@ int main_thread(SceSize args, void *argp)
 		printf("Error creating event flag %08X\n", g_eventflag);
 	}
 
-	sceKernelRegisterDebugPutchar(PutCharDebug);
+	sceKernelRegisterDebugPutchar(PSPLINK_FIRMWARE_FUNC(PutCharDebug));
 
 	while(1)
 	{
@@ -129,6 +136,8 @@ int main_thread(SceSize args, void *argp)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(main_thread);
+
 
 /* Entry point */
 int module_start(SceSize args, void *argp)
@@ -136,7 +145,7 @@ int module_start(SceSize args, void *argp)
 	int thid;
 
 	/* Create a high priority thread */
-	thid = sceKernelCreateThread("UsbKprintf", main_thread, 7, 0x800, 0, NULL);
+	thid = sceKernelCreateThread("UsbKprintf", PSPLINK_FIRMWARE_FUNC(main_thread), 7, 0x800, 0, NULL);
 	if(thid >= 0)
 	{
 		sceKernelStartThread(thid, args, argp);

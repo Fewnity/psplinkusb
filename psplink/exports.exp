@@ -9,6 +9,9 @@ PSP_EXPORT_VAR(module_info)
 PSP_EXPORT_END
 
 PSP_EXPORT_START(psplink_driver, 0, 0x0001)
+PSP_EXPORT_FUNC(ttySetUsbHandler)
+PSP_EXPORT_FUNC(shellExecute)
+PSP_EXPORT_FUNC(psplinkPrintPrompt)
 PSP_EXPORT_FUNC(psplinkPresent)
 PSP_EXPORT_FUNC(psplinkExitShell)
 PSP_EXPORT_FUNC(psplinkReferModule)

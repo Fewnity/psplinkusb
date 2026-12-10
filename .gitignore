@@ -37,6 +37,7 @@
 # Releases & oputput folders
 release/
 release_oe/
+build/
 
 # Built tools
 pspsh/pspsh

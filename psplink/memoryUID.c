@@ -8,8 +8,12 @@
  * Copyright (c) 2005 John_K
  *
  */
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspsysmem.h>
+#endif
 #include <stdio.h>
 #include <string.h>
 #include "psplink.h"

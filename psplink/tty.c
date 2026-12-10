@@ -9,23 +9,30 @@
  *
  */
 
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspsdk.h>
 #include <pspkerror.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspusb.h>
 #include <pspusbstor.h>
 #include <pspumd.h>
 #include <psputilsforkernel.h>
+#endif
 #include "psplink.h"
 #include "apihook.h"
 #include "util.h"
 #include "libs.h"
 #include "pspstdio.h"
-
 #define STDIN_BUFSIZE 4096
 
 static PspDebugInputHandler g_usbStdinHandler = NULL;

@@ -8,11 +8,15 @@
  * Copyright (c) 2005 James F <tyranid@gmail.com>
  *
  */
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspsysmem_kernel.h>
 #include <psputilsforkernel.h>
 #include <pspsdk.h>
+#endif
 #include <stdio.h>
 #include <string.h>
 #include "exception.h"
@@ -359,6 +363,11 @@ static struct Breakpoint *find_freebp(void)
 
 struct Breakpoint* debugSetBP(unsigned int address, unsigned int flags, SceUID thid)
 {
+    /* A stale/unsupported context must not crash the debugger itself. */
+    if((address & 3) || memValidate(address, MEM_ATTRIB_READ | MEM_ATTRIB_WORD) < 4 ||
+        (!(flags & DEBUG_BP_HARDWARE) && memValidate(address, MEM_ATTRIB_WRITE | MEM_ATTRIB_WORD) < 4))
+        return NULL;
+
 	if(find_bp(address) == NULL)
 	{
 		struct Breakpoint *pBp = NULL;
@@ -705,7 +714,7 @@ static void debug_get_env(void)
 {
 	psplinkHwContext.flags = 1;
 	asm(
-		"dbreak\n"
+		".word 0x7000003f\n"
 		"nop\n"
 	   );
 }
@@ -714,7 +723,7 @@ static void debug_set_env(void)
 {
 	psplinkHwContext.flags = 2;
 	asm(
-		"dbreak\n"
+		".word 0x7000003f\n"
 		"nop\n"
 	   );
 }
@@ -735,10 +744,14 @@ void debugHwInit(void)
 	}
 	sceKernelDcacheWritebackInvalidateAll();
 	sceKernelIcacheInvalidateAll();
+	#ifdef PSPLINK_PSP_SDK
+	psplinkSdkSetDebugHandler(psplinkHwDebugMain);
+#else
 	asm __volatile__ (
 			"ctc0	%0, $10\n"
 			: : "r"(psplinkHwDebugMain)
 			);
+#endif
 	debugEnableHW();
 	memset(&psplinkHwContext, 0, sizeof(psplinkHwContext));
 	debug_set_env();

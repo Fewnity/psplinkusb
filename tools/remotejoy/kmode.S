@@ -31,10 +31,10 @@ copy16to16:
 	lv.q	C020, 32($a0)
 	lv.q	C030, 48($a0)
 	addiu	$t0, $t0, -1
-	sv.q	C000, 0($a1), wb
-	sv.q	C010, 16($a1), wb
-	sv.q	C020, 32($a1), wb
-	sv.q	C030, 48($a1), wb
+	.word 0xf8a00002 # sv.q	C000, 0($a1), wb
+	.word 0xf8a10012 # sv.q	C010, 16($a1), wb
+	.word 0xf8a20022 # sv.q	C020, 32($a1), wb
+	.word 0xf8a30032 # sv.q	C030, 48($a1), wb
 	vnop
 	addiu	$a0, $a0, 64
 	bnez	$t0, 2b
@@ -70,10 +70,10 @@ copy32to16:
 	lv.q	C010, 16($a0)
 	lv.q	C020, 32($a0)
 	lv.q	C030, 48($a0)
-	vt5650.q C100, C000
-	vt5650.q C102, C010
-	vt5650.q C110, C020
-	vt5650.q C112, C030
+	.word 0xd05b8084 # vt5650.q C100, C000
+	.word 0xd05b81c4 # vt5650.q C102, C010
+	.word 0xd05b8285 # vt5650.q C110, C020
+	.word 0xd05b83c5 # vt5650.q C112, C030
 	sv.q	C100, 0($a1)
 	sv.q	C110, 16($a1)
 	addiu	$a0, $a0, 64

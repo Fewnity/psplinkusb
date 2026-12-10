@@ -8,10 +8,15 @@
  * Copyright (c) 2006 James F <tyranid@gmail.com>
  *
  */
+#include "../platform/callbacks.h"
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspkdebug.h>
 #include <pspsdk.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -22,8 +27,34 @@ PSP_MODULE_INFO("USBShell", PSP_MODULE_KERNEL, 1, 1);
 
 #define MAX_CLI 4096
 
+#ifdef PSPLINK_PSP_SDK
+void ttySetUsbHandler(PspDebugPrintHandler, PspDebugPrintHandler, PspDebugInputHandler);
+int shellExecute(int argc, char **argv, unsigned int *result);
+static int psplinkParseCommand(unsigned char *command)
+{
+    char *argv[32]; int argc = 0;
+    char *at = (char *)command;
+    while (*at && argc < 32) {
+        while (*at == ' ' || *at == '\t') ++at;
+        if (!*at) break;
+        char quote = (*at == '\"' || *at == '\'') ? *at++ : 0;
+        argv[argc++] = at;
+        while (*at && (quote ? *at != quote : *at != ' ' && *at != '\t')) ++at;
+        if (*at) *at++ = 0;
+    }
+    unsigned int result = 0;
+    return shellExecute(argc, argv, &result);
+}
+static int usbStdinRead(char *data, int size)
+{
+    return usbAsyncRead(ASYNC_STDOUT, (unsigned char *)data, size);
+}
+#else
 void ttySetUsbHandler(PspDebugPrintHandler usbShellHandler, PspDebugPrintHandler usbStdoutHandler, PspDebugPrintHandler usbStderrHandler);
+#endif
+#ifndef PSPLINK_PSP_SDK
 int psplinkParseCommand(unsigned char *command);
+#endif
 void psplinkPrintPrompt(void);
 void psplinkExitShell(void);
 
@@ -56,7 +87,11 @@ int main_thread(SceSize args, void *argp)
 	int cli_pos = 0;
 
 	usbAsyncRegister(ASYNC_SHELL, &g_endp);
+	#ifdef PSPLINK_PSP_SDK
+	ttySetUsbHandler(usbStdoutPrint, usbStderrPrint, usbStdinRead);
+#else
 	ttySetUsbHandler(usbShellPrint, usbStdoutPrint, usbStderrPrint);
+#endif
 	usbWaitForConnect();
 	psplinkPrintPrompt();
 
@@ -88,6 +123,8 @@ int main_thread(SceSize args, void *argp)
 
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(main_thread);
+
 
 /* Entry point */
 int module_start(SceSize args, void *argp)
@@ -95,7 +132,7 @@ int module_start(SceSize args, void *argp)
 	int thid;
 
 	/* Create a high priority thread */
-	thid = sceKernelCreateThread("USBShell", main_thread, 12, 0x2000, 0, NULL);
+	thid = sceKernelCreateThread("USBShell", PSPLINK_FIRMWARE_FUNC(main_thread), 12, 0x2000, 0, NULL);
 	if(thid >= 0)
 	{
 		sceKernelStartThread(thid, args, argp);

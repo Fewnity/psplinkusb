@@ -8,8 +8,18 @@
  * Copyright (c) 2006 James Forshaw <tyranid@gmail.com>
  *
  */
+#include "../platform/callbacks.h"
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#include "../platform/fields.h"
+#else
 #include <pspkernel.h>
+#endif
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspdebug.h>
+#endif
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
@@ -21,12 +31,16 @@ static int io_init(PspIoDrvArg *arg)
 	/* Nothing to do */
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(io_init);
+
 
 static int io_exit(PspIoDrvArg *arg)
 {
 	/* Nothing to do */
 	return 0;
 }
+PSPLINK_DECLARE_CALLBACK(io_exit);
+
 
 static int io_open(PspIoDrvFileArg *arg, char *file, int mode, SceMode mask)
 {
@@ -78,6 +92,8 @@ static int io_open(PspIoDrvFileArg *arg, char *file, int mode, SceMode mask)
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_open);
+
 
 static int io_close(PspIoDrvFileArg *arg)
 {
@@ -111,6 +127,8 @@ static int io_close(PspIoDrvFileArg *arg)
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_close);
+
 
 int usb_read_data(int fd, void *data, int len)
 {
@@ -249,6 +267,8 @@ static int io_read(PspIoDrvFileArg *arg, char *data, int len)
 
 	return usb_read_data((int) arg->arg, data, len);
 }
+PSPLINK_DECLARE_CALLBACK(io_read);
+
 
 int usb_write_data(int fd, const void *data, int len)
 {
@@ -386,8 +406,10 @@ static int io_write(PspIoDrvFileArg *arg, const char *data, int len)
 
 	return usb_write_data((int) arg->arg, data, len);
 }
+PSPLINK_DECLARE_CALLBACK(io_write);
 
-static SceOff io_lseek(PspIoDrvFileArg *arg, SceOff ofs, int whence)
+
+SceOff psplinkHostLseek(PspIoDrvFileArg *arg, SceOff ofs, int whence)
 {
 	SceOff ret = -1;
 	struct HostFsLseekCmd cmd;
@@ -427,7 +449,7 @@ static SceOff io_lseek(PspIoDrvFileArg *arg, SceOff ofs, int whence)
 	return ret;
 }
 
-static int io_ioctl(PspIoDrvFileArg *arg, unsigned int cmdno, void *indata, int inlen, void *outdata, int outlen)
+int psplinkHostIoctl(PspIoDrvFileArg *arg, unsigned int cmdno, void *indata, int inlen, void *outdata, int outlen)
 {
 	/* Do nothing atm */
 	int ret = -1;
@@ -512,6 +534,8 @@ static int io_remove(PspIoDrvFileArg *arg, const char *name)
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_remove);
+
 
 static int io_mkdir(PspIoDrvFileArg *arg, const char *name, SceMode mode)
 {
@@ -552,6 +576,8 @@ static int io_mkdir(PspIoDrvFileArg *arg, const char *name, SceMode mode)
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_mkdir);
+
 
 static int io_rmdir(PspIoDrvFileArg *arg, const char *name)
 {
@@ -591,6 +617,8 @@ static int io_rmdir(PspIoDrvFileArg *arg, const char *name)
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_rmdir);
+
 
 static int io_dopen(PspIoDrvFileArg *arg, const char *dir)
 {
@@ -640,6 +668,8 @@ static int io_dopen(PspIoDrvFileArg *arg, const char *dir)
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_dopen);
+
 
 static int io_dclose(PspIoDrvFileArg *arg)
 {
@@ -673,6 +703,8 @@ static int io_dclose(PspIoDrvFileArg *arg)
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_dclose);
+
 
 static int io_dread(PspIoDrvFileArg *arg, SceIoDirent *dir)
 {
@@ -712,6 +744,8 @@ static int io_dread(PspIoDrvFileArg *arg, SceIoDirent *dir)
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_dread);
+
 
 static int io_getstat(PspIoDrvFileArg *arg, const char *file, SceIoStat *stat)
 {
@@ -757,6 +791,8 @@ static int io_getstat(PspIoDrvFileArg *arg, const char *file, SceIoStat *stat)
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_getstat);
+
 
 static int io_chstat(PspIoDrvFileArg *arg, const char *file, SceIoStat *stat, int bits)
 {
@@ -784,18 +820,18 @@ static int io_chstat(PspIoDrvFileArg *arg, const char *file, SceIoStat *stat, in
 	cmd.bits = bits;
 	cmd.mode = stat->st_mode;
 	cmd.size = stat->st_size;
-	cmd.atime.year = stat->sce_st_atime.year;
-	cmd.atime.month = stat->sce_st_atime.month;
-	cmd.atime.day = stat->sce_st_atime.day;
-	cmd.atime.hour = stat->sce_st_atime.hour;
-	cmd.atime.minute = stat->sce_st_mtime.minute;
-	cmd.atime.second = stat->sce_st_mtime.second;
-	cmd.mtime.year = stat->sce_st_mtime.year;
-	cmd.mtime.month = stat->sce_st_mtime.month;
-	cmd.mtime.day = stat->sce_st_mtime.day;
-	cmd.mtime.hour = stat->sce_st_mtime.hour;
-	cmd.mtime.minute = stat->sce_st_mtime.minute;
-	cmd.mtime.second = stat->sce_st_mtime.second;
+	cmd.atime.year = PSPLINK_STAT_ATIME(*stat).year;
+	cmd.atime.month = PSPLINK_STAT_ATIME(*stat).month;
+	cmd.atime.day = PSPLINK_STAT_ATIME(*stat).day;
+	cmd.atime.hour = PSPLINK_STAT_ATIME(*stat).hour;
+	cmd.atime.minute = PSPLINK_STAT_MTIME(*stat).minute;
+	cmd.atime.second = PSPLINK_STAT_MTIME(*stat).second;
+	cmd.mtime.year = PSPLINK_STAT_MTIME(*stat).year;
+	cmd.mtime.month = PSPLINK_STAT_MTIME(*stat).month;
+	cmd.mtime.day = PSPLINK_STAT_MTIME(*stat).day;
+	cmd.mtime.hour = PSPLINK_STAT_MTIME(*stat).hour;
+	cmd.mtime.minute = PSPLINK_STAT_MTIME(*stat).minute;
+	cmd.mtime.second = PSPLINK_STAT_MTIME(*stat).second;
 	cmd.fsnum = arg->fs_num;
 
 	if(usb_connected())
@@ -819,6 +855,8 @@ static int io_chstat(PspIoDrvFileArg *arg, const char *file, SceIoStat *stat, in
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_chstat);
+
 
 static int io_rename(PspIoDrvFileArg *arg, const char *oldname, const char *newname)
 {
@@ -872,6 +910,8 @@ static int io_rename(PspIoDrvFileArg *arg, const char *oldname, const char *newn
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_rename);
+
 
 static int io_chdir(PspIoDrvFileArg *arg, const char *dir)
 {
@@ -912,20 +952,26 @@ static int io_chdir(PspIoDrvFileArg *arg, const char *dir)
 
 	return ret;
 }
+PSPLINK_DECLARE_CALLBACK(io_chdir);
+
 
 static int io_mount(PspIoDrvFileArg *arg)
 {
 	/* Do nothing atm */
 	return -1;
 }
+PSPLINK_DECLARE_CALLBACK(io_mount);
+
 
 static int io_umount(PspIoDrvFileArg *arg)
 {
 	/* Do nothing atm */
 	return -1;
 }
+PSPLINK_DECLARE_CALLBACK(io_umount);
 
-static int io_devctl(PspIoDrvFileArg *arg, const char *name, unsigned int cmdno, void *indata, int inlen, void *outdata, int outlen)
+
+int psplinkHostDevctl(PspIoDrvFileArg *arg, const char *name, unsigned int cmdno, void *indata, int inlen, void *outdata, int outlen)
 {
 	int ret = -1;
 	struct HostFsDevctlCmd cmd;
@@ -1000,31 +1046,44 @@ static int io_unknown(PspIoDrvFileArg *arg)
 	MODPRINTF("Unknown command called\n");
 	return -1;
 }
+PSPLINK_DECLARE_CALLBACK(io_unknown);
+
+
+/* Firmware supplies argument words 5..8 in t0..t3; Clang o32 reads
+ * them from its stack argument area. Keep the adapters at the driver boundary. */
+#ifdef PSPLINK_PSP_SDK
+extern __typeof__(psplinkHostIoctl) psplinkHostIoctlFirmware;
+extern __typeof__(psplinkHostDevctl) psplinkHostDevctlFirmware;
+extern __typeof__(psplinkHostLseek) psplinkHostLseekFirmware;
+#define PSPLINK_CALLBACK(name) name##Firmware
+#else
+#define PSPLINK_CALLBACK(name) name
+#endif
 
 static PspIoDrvFuncs host_funcs = 
 {
-	io_init,
-	io_exit,
-	io_open,
-	io_close,
-	io_read,
-	io_write,
-	io_lseek,
-	io_ioctl,
-	io_remove,
-	io_mkdir,
-	io_rmdir,
-	io_dopen,
-	io_dclose,
-	io_dread,
-	io_getstat,
-	io_chstat,
-	io_rename,
-	io_chdir,
-	io_mount,
-	io_umount,
-	io_devctl,
-	io_unknown,
+	PSPLINK_FIRMWARE_FUNC(io_init),
+	PSPLINK_FIRMWARE_FUNC(io_exit),
+	PSPLINK_FIRMWARE_FUNC(io_open),
+	PSPLINK_FIRMWARE_FUNC(io_close),
+	PSPLINK_FIRMWARE_FUNC(io_read),
+	PSPLINK_FIRMWARE_FUNC(io_write),
+	PSPLINK_CALLBACK(psplinkHostLseek),
+	PSPLINK_CALLBACK(psplinkHostIoctl),
+	PSPLINK_FIRMWARE_FUNC(io_remove),
+	PSPLINK_FIRMWARE_FUNC(io_mkdir),
+	PSPLINK_FIRMWARE_FUNC(io_rmdir),
+	PSPLINK_FIRMWARE_FUNC(io_dopen),
+	PSPLINK_FIRMWARE_FUNC(io_dclose),
+	PSPLINK_FIRMWARE_FUNC(io_dread),
+	PSPLINK_FIRMWARE_FUNC(io_getstat),
+	PSPLINK_FIRMWARE_FUNC(io_chstat),
+	PSPLINK_FIRMWARE_FUNC(io_rename),
+	PSPLINK_FIRMWARE_FUNC(io_chdir),
+	PSPLINK_FIRMWARE_FUNC(io_mount),
+	PSPLINK_FIRMWARE_FUNC(io_umount),
+	PSPLINK_CALLBACK(psplinkHostDevctl),
+	PSPLINK_FIRMWARE_FUNC(io_unknown),
 };
 
 static PspIoDrv host_driver = 

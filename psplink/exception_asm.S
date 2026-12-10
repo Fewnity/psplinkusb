@@ -168,9 +168,9 @@ psplinkExceptionHandler:
 	sw		$0, REG_GPR_0($v0)
 	sw		$1, REG_GPR_1($v0)
 
-	cfc0	$1, $4					# Get original v0
+	.word 0x40412000 # cfc0 $1, $4					# Get original v0
 	sw		$1, REG_GPR_2($v0)
-	cfc0 	$1, $5					# Get original v1
+	.word 0x40412800 # cfc0 $1, $5					# Get original v1
 	sw		$1, REG_GPR_3($v0)
 	sw		$4, REG_GPR_4($v0)
 	sw		$5, REG_GPR_5($v0)
@@ -208,13 +208,13 @@ psplinkExceptionHandler:
 	mfc0	$v1,  BadVAddr
 	sw		$v1,  REG_BADVADDR($v0)
 # Get cause
-	cfc0	$v1,  $3
+	.word 0x40431800 # cfc0 $v1, $3
 	sw		$v1,  REG_CAUSE($v0)
 # Get EPC
-	cfc0	$v1,  $0
+	.word 0x40430000 # cfc0 $v1, $0
 	sw		$v1,  REG_EPC($v0)
 # Get Status
-	cfc0	$v1,  $2
+	.word 0x40431000 # cfc0 $v1, $2
 	sw		$v1,  REG_STATUS($v0)
 
 # Copy in the exception type
@@ -271,7 +271,7 @@ psplinkExceptionHandler:
 2:
 
 # Check for VFPU enable
-	cfc0	$v1,  $2
+	.word 0x40431000 # cfc0 $v1, $2
 	lui		$a0, 0x4000
 	and		$a0, $a0, $v1
 	beq		$a0, $0, 3f
@@ -319,8 +319,8 @@ psplinkExceptionHandler:
 4:
 # Transition this thread into kernel mode if necessary
 # Get status reg and SP.user
-	cfc0	$t0, $2
-	cfc0 	$t3, $15
+	.word 0x40481000 # cfc0 $t0, $2
+	.word 0x404b7800 # cfc0 $t3, $15
 	andi	$t2, $t0, 0x18
 
 # If coming from kernel mode then leave stack as is
@@ -331,7 +331,7 @@ psplinkExceptionHandler:
 	addiu	$t3, $t3, -32
 
 	sw		$t0, 0($t3)
-	cfc0	$t0, $0
+	.word 0x40480000 # cfc0 $t0, $0
 	sw		$t0, 4($t3)
 	sw		$sp, 8($t3)
 	sw		$ra, 0xC($t3)
@@ -341,7 +341,7 @@ psplinkExceptionHandler:
 	sw		$zero, 0x1C($t3)
 
 # Setup TCB
-	cfc0	$t0, $16
+	.word 0x40488000 # cfc0 $t0, $16
 	beqz	$t0, 5f
 	move	$sp, $t3
 
@@ -350,7 +350,7 @@ psplinkExceptionHandler:
 	sw		$sp, 0($t0)
 
 5:
-	cfc0	$t0, $2
+	.word 0x40481000 # cfc0 $t0, $2
 # Don't enable interrupts yet
 	li		$t1, 0xFFFFFFE4
 	and		$t0, $t0, $t1
@@ -363,8 +363,14 @@ psplinkExceptionHandler:
 	move	$k1, $0
 
 # Jump to entry
+#ifdef PSPLINK_PSP_SDK
+	addiu $sp, $sp, -16 # o32 home area; preserve SCCONTEXT
+#endif
 	jal		psplinkTrap
 	move	$a0, $v0
+#ifdef PSPLINK_PSP_SDK
+	addiu $sp, $sp, 16
+#endif
 
 # psplinkTrap returns the context block to restart
 # Restore context
@@ -376,7 +382,7 @@ psplinkExceptionHandler:
 	nop
 
 # Restore TCB
-	cfc0	$t0, $16
+	.word 0x40488000 # cfc0 $t0, $16
 	beqz	$t0, 6f
 	nop
 
@@ -527,8 +533,8 @@ psplinkExceptionHandler:
 	.global psplinkHwDebugTrapEnd
 	.ent    psplinkHwDebugTrap
 psplinkHwDebugTrap:
-	ctc0	$v0, $26
-	cfc0	$v0, $10
+	.word 0x40c2d000 # ctc0 $v0, $26
+	.word 0x40425000 # cfc0 $v0, $10
 	jr		$v0
 	nop
 psplinkHwDebugTrapEnd:
@@ -537,7 +543,7 @@ psplinkHwDebugTrapEnd:
 	.global psplinkHwDebugMain
 	.ent	psplinkHwDebugMain
 psplinkHwDebugMain:
-	ctc0	$v1, $27
+	.word 0x40c3d800 # ctc0 $v1, $27
 	la		$v1, psplinkHwContext
 	lw		$v0, 0($v1)
 	andi	$v0, $v0, 1
@@ -549,83 +555,83 @@ psplinkHwDebugMain:
 	bnez	$v0, set_context
 	nop
 
-	mfdr	$v0, $0
+	.word 0x7002003d # mfdr $v0, $0
 	li		$v1, 0xFFFFFFDF
 	and		$v0, $v0, $v1
 	la		$v1, psplinkHwContext
 	sw		$v0, 4($v1)
-	mtdr	$v0, $0
+	.word 0x7082003d # mtdr $v0, $0
 
-	cfc0	$v0, $26
-	cfc0	$v1, $27
-	ctc0	$v0, $4
-	ctc0	$v1, $5
-	mfdr	$v0, $1
-	ctc0	$v0, $0
+	.word 0x4042d000 # cfc0 $v0, $26
+	.word 0x4043d800 # cfc0 $v1, $27
+	.word 0x40c22000 # ctc0 $v0, $4
+	.word 0x40c32800 # ctc0 $v1, $5
+	.word 0x7002083d # mfdr $v0, $1
+	.word 0x40c20000 # ctc0 $v0, $0
 	la		$v1, psplinkDebugExHandler
-	mtdr	$v1, $1
+	.word 0x7083083d # mtdr $v1, $1
 	mfc0	$v0, Cause
-	ctc0	$v0, $3
+	.word 0x40c21800 # ctc0 $v0, $3
 	mfc0	$v0, Status
 	li		$v1, 2
 	or		$v0, $v0, $v1
-	ctc0	$v0, $2
+	.word 0x40c21000 # ctc0 $v0, $2
 	mtc0	$v0, Status
-	dret
+	.word 0x7000003e # dret
 	nop
 
 get_context:
-	mfdr	$v0, $1
+	.word 0x7002083d # mfdr $v0, $1
 	addiu	$v0, $v0, 4
-	mtdr	$v0, $1
+	.word 0x7082083d # mtdr $v0, $1
 	sw		$zero, 0($v1)
-	mfdr	$v0, $0
+	.word 0x7002003d # mfdr $v0, $0
 	sw		$v0, 4($v1)
-	mfdr	$v0, $4
+	.word 0x7002203d # mfdr $v0, $4
 	sw		$v0, 8($v1)
-	mfdr 	$v0, $5
+	.word 0x7002283d # mfdr $v0, $5
 	sw		$v0, 0xC($v1)
-	mfdr 	$v0, $8
+	.word 0x7002403d # mfdr $v0, $8
 	sw		$v0, 0x10($v1)
-	mfdr	$v0, $9
+	.word 0x7002483d # mfdr $v0, $9
 	sw		$v0, 0x14($v1)
-	mfdr	$v0, $12
+	.word 0x7002603d # mfdr $v0, $12
 	sw		$v0, 0x18($v1)
-	mfdr	$v0, $13
+	.word 0x7002683d # mfdr $v0, $13
 	sw		$v0, 0x1C($v1)
-	mfdr	$v0, $14
+	.word 0x7002703d # mfdr $v0, $14
 	sw		$v0, 0x20($v1)
-	mfdr	$v0, $15
+	.word 0x7002783d # mfdr $v0, $15
 	sw		$v0, 0x24($v1)
-	cfc0	$v0, $26
-	cfc0	$v1, $27
-	dret
+	.word 0x4042d000 # cfc0 $v0, $26
+	.word 0x4043d800 # cfc0 $v1, $27
+	.word 0x7000003e # dret
 	nop
 
 set_context:
-	mfdr	$v0, $1
+	.word 0x7002083d # mfdr $v0, $1
 	addiu	$v0, $v0, 4
-	mtdr	$v0, $1
+	.word 0x7082083d # mtdr $v0, $1
 
 	lw		$v0, 8($v1)
-	mtdr	$v0, $4
+	.word 0x7082203d # mtdr $v0, $4
 	lw		$v0, 0xC($v1)
-	mtdr 	$v0, $5
+	.word 0x7082283d # mtdr $v0, $5
 	lw		$v0, 0x10($v1)
-	mtdr 	$v0, $8
+	.word 0x7082403d # mtdr $v0, $8
 	lw		$v0, 0x14($v1)
-	mtdr	$v0, $9
+	.word 0x7082483d # mtdr $v0, $9
 	lw		$v0, 0x18($v1)
-	mtdr	$v0, $12
+	.word 0x7082603d # mtdr $v0, $12
 	lw		$v0, 0x1C($v1)
-	mtdr	$v0, $13
+	.word 0x7082683d # mtdr $v0, $13
 	lw		$v0, 0x20($v1)
-	mtdr	$v0, $14
+	.word 0x7082703d # mtdr $v0, $14
 	lw		$v0, 0x24($v1)
-	mtdr	$v0, $15
-	cfc0	$v0, $26
-	cfc0	$v1, $27
-	dret
+	.word 0x7082783d # mtdr $v0, $15
+	.word 0x4042d000 # cfc0 $v0, $26
+	.word 0x4043d800 # cfc0 $v1, $27
+	.word 0x7000003e # dret
 	nop
 
 	.end	psplinkHwDebugMain

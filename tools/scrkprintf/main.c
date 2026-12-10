@@ -8,10 +8,15 @@
  * Copyright (c) 2007 James F <tyranid@gmail.com>
  *
  */
+#include "../../platform/callbacks.h"
+#ifdef PSPLINK_PSP_SDK
+#include "psplink_sdk.h"
+#else
 #include <pspkernel.h>
 #include <pspdebug.h>
 #include <pspkdebug.h>
 #include <pspsdk.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -28,12 +33,14 @@ static void PutCharDebug(unsigned short *data, unsigned int type)
 		}
 	}
 }
+PSPLINK_DECLARE_CALLBACK(PutCharDebug);
+
 
 /* Entry point */
 int module_start(SceSize args, void *argp)
 {
 	pspDebugScreenInit();
-	sceKernelRegisterDebugPutchar(PutCharDebug);
+	sceKernelRegisterDebugPutchar(PSPLINK_FIRMWARE_FUNC(PutCharDebug));
 
 	return 0;
 }
